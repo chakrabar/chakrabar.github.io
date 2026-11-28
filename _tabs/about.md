@@ -8,9 +8,9 @@ Hello there 🙋🏽‍♂️, I am **Arghya Chakrabarty**, a software developer
 
 Currently I'm working as a principal product engineer / manager, building advanced enterprise automation products & helping the engineering team with design, architecture, coding, testing, deployment, troubleshooting etc. Our current suite of products includes an advanced automation platform, large scale web applications, IDEs for robotic automation (or RPA) development, cloud based dev tools, web services, data storage & pipelines etc.
 
-I'm sometimes active on Stack Overflow [<i class="fa-brands fa-stack-overflow"></i>](https://stackoverflow.com/users/2563833/arghya-c?tab=profile){:target="_blank"}
+I'm sometimes active on Stack Overflow [<i class="fa-brands fa-stack-overflow"></i>](https://stackoverflow.com/users/thelastcodeartist){:target="_blank"}
 
-[![profile for Arghya C at Stack Overflow, Q&A for professional and enthusiast programmers](https://stackoverflow.com/users/flair/2563833.png?theme=clean)](https://stackoverflow.com/users/2563833/arghya-c?tab=profile){:target="_blank"}
+[![profile for Arghya C at Stack Overflow, Q&A for professional and enthusiast programmers](https://stackoverflow.com/users/flair/2563833.png?theme=clean)](https://stackoverflow.com/users/thelastcodeartist){:target="_blank"}
 
 Other ways to get in touch with me
 
