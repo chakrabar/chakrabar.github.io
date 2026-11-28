@@ -63,3 +63,19 @@ figure {
     max-width: 100%;
   }
 }
+
+/*
+ * Categories tab tweaks:
+ * - hide the decorative chevron on leaf categories (it does nothing)
+ * - keep the collapse chevron clickable above the row-wide stretched link
+ */
+.card.categories {
+  .category-trigger.disabled {
+    display: none;
+  }
+
+  .category-trigger:not(.disabled) {
+    position: relative;
+    z-index: 2;
+  }
+}
