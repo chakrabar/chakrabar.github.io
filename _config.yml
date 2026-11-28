@@ -13,10 +13,10 @@ timezone: Asia/Kolkata
 
 title: Abstract & Concrete # the main title
 
-tagline: Notes on software, design & everything in between # it will display as the subtitle
+tagline: Technical & non-technical titbits of everyday life # it will display as the subtitle
 
 description: >- # used by seo meta and the atom feed
-  Abstract & Concrete — notes on software, design, travel, food & everything in between, by Arghya C.
+  Abstract & Concrete — technical & non-technical titbits of everyday life, by Arghya C.
 
 # Fill in the protocol & hostname for your site.
 url: "https://arghya.xyz"
