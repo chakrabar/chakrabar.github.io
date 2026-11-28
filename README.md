@@ -70,6 +70,20 @@ Things that bite, learned the hard way:
 - **Drafts**: keep `published: false` in front matter (see `_posts/unpublished`, `_posts/wip`).
 - **URLs are frozen**: posts use `permalink: /:categories/:title/` in `_config.yml` — every post URL since 2017 keeps working. Don't change it.
 
+## Customizations over stock Chirpy
+
+Everything the theme doesn't do out of the box:
+
+- **Author thumbnail** — posts with `author:` show a small round avatar next to "Written by" (`_layouts/post.html` + CSS; Chirpy only prints the name)
+- **Image grids** — `<figure class="half"/"third">` from the old theme render as 2-up/3-up flex grids with captions (custom CSS)
+- **Grid ghost fix** — empty `<a>` shells left behind when Chirpy's lightbox adopts old lightbox-wrapped images are hidden via CSS
+- **Categories page** — whole category row is clickable (`stretched-link`), and the decorative chevron on leaf categories is hidden
+- **Mobile top bar** — shows the site title instead of the layout name ("Post") on article pages (`_includes/topbar.html`)
+- **Feed** — 10 entries instead of the theme default 5 (`assets/feed.xml`)
+- **Legacy redirects** — `/articles/`, `/blog/`, `/search/` (old theme pages) redirect to the new category pages via plain HTML refresh pages
+- **Brand assets** — favicon set (transparent monogram, generated from `assets/img/logo2026/`), sidebar avatar (`assets/img/avatar.jpg`), social preview (`assets/img/social-preview.png`); Apple/PWA icons kept on solid background since iOS/Android render transparency as black
+- **Config** — permalinks frozen to `/:categories/:title/`, Disqus, timezone, kramdown GFM, webmaster verifications
+
 ## Theme customizations (re-sync if upgrading Chirpy)
 
 Most of the site rides on the `jekyll-theme-chirpy` gem directly. Local overrides live in:
@@ -79,9 +93,10 @@ Most of the site rides on the `jekyll-theme-chirpy` gem directly. Local override
 | `assets/css/jekyll-theme-chirpy.scss` | figure grids, author avatar, categories UX, all custom CSS |
 | `_layouts/post.html` | adds author avatar next to "Written by" |
 | `_layouts/categories.html` | whole category row is clickable; dead chevrons hidden via CSS |
+| `_includes/topbar.html` | mobile top bar shows site title instead of "Post" |
 | `assets/feed.xml` | feed shows 10 posts (theme default is 5) |
 
-To upgrade the theme: bump the gem version in `Gemfile`, `bundle update jekyll-theme-chirpy`, then diff these 4 files against the new gem versions.
+To upgrade the theme: bump the gem version in `Gemfile`, `bundle update jekyll-theme-chirpy`, then diff these 5 files against the new gem versions.
 
 ## History
 
