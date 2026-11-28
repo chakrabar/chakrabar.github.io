@@ -6,16 +6,14 @@ date: 2018-06-28
 tags: [tech, git, vcs, scm, versioncontrol, dvcs]
 categories: articles
 image:
-  feature: posts/git/gitflow_4.png
-  credit: oskari.org
-  creditlink: http://oskari.org/documentation/development/oskari-git-process
+  path: /images/posts/git/gitflow_4.png
+  alt: "Image credit: oskari.org"
 comments: true
 share: true
 published: false
 ---
-
-**Note:** This article is currently incomplete & in-progress. It'll be updated soon.
-{: .notice--danger}
+> **Note:** This article is currently incomplete & in-progress. It'll be updated soon.
+{: .prompt-danger }
 
 Git is an open source, distributed Version Control System. Originally created in 2006 to maintain Linux kernel.
 
@@ -90,8 +88,8 @@ git status #files come as to be committed, untracked etc.
 
 ![Image](/images/posts/git/git_status.png)
 
-**Note:** Staging with `git add` actually stages changes in file, NOT the file as an entity. That means, if you stage a file, then make some changes in the file and then `git commit`, only the changes made before `git add` will be committed. To add the later changes, you have to `git add` again before commit (this can be forced though, with a `-a` switch in `git commit`. This adds unstaged changes, but it does not add untracked files).
-{: .notice--info}
+> **Note:** Staging with `git add` actually stages changes in file, NOT the file as an entity. That means, if you stage a file, then make some changes in the file and then `git commit`, only the changes made before `git add` will be committed. To add the later changes, you have to `git add` again before commit (this can be forced though, with a `-a` switch in `git commit`. This adds unstaged changes, but it does not add untracked files).
+{: .prompt-info }
 
 So, a file in Git basically has 4 stages:
 
@@ -161,8 +159,8 @@ In any real project, it's frequently required to undo some changes that are alre
 
 Removing unwanted changes from working directory, and stage. The `git reset` undoes any staged changes, that are not committed. This effectively undoes the staging since last commit.
 
-**Note:** Doing a `git reset` with `--hard HEAD` takes everything in the tracked files to the last committed version, effectively undoing all uncommitted changes. Be very **careful** while doing this, as this will remove all the local changes from the files, and those changes will be lost. Be sure you want to do this, before you actually run the command. For the same reason, be careful with `git clean -f` which forcefully removes all untracked files.
-{: .notice--danger}
+> **Note:** Doing a `git reset` with `--hard HEAD` takes everything in the tracked files to the last committed version, effectively undoing all uncommitted changes. Be very **careful** while doing this, as this will remove all the local changes from the files, and those changes will be lost. Be sure you want to do this, before you actually run the command. For the same reason, be careful with `git clean -f` which forcefully removes all untracked files.
+{: .prompt-danger }
 
 ```bash
 git reset #unstage changes

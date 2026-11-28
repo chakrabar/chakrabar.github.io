@@ -7,9 +7,8 @@ tags: [tech, dotnet, csharp, aspnet, dotnetcore, aspnetcore]
 categories: articles
 share: true
 comments: true
-modified: 2018-02-06T16:10:53+05:30
+last_modified_at: 2018-02-06T16:10:53+05:30
 ---
-
 This article is part of the [.NET Core Series](/articles/dotnet-core-2.0/). Go have a look at the other articles of this series.
 
 For those who are not familiar with the **.NET Framework**, it is an application development framework built by Microsoft for building almost any kind of application, ranging from Command line applications, Desktop applications, Web applications, Mobile application (Xamarin), Web services to automation and reporting tools etc. [.NET framework](https://www.microsoft.com/net/download/dotnet-framework-runtime) comes with multiple language support of `C#`, `VB`, `F#` and many more. It also comes with very powerful IDE [Visual Studio](https://www.visualstudio.com/), to develop, build, test & deploy applications. .NET Framework works fully on Windows systems, and with limited capabilities on some other systems with help of the `Mono` framework.

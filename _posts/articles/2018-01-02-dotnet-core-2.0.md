@@ -7,9 +7,8 @@ tags: [tech, dotnet, csharp, aspnet, dotnetcore, aspnetcore]
 categories: articles
 share: true
 comments: true
-modified: 2018-09-28T19:20:00+05:30
+last_modified_at: 2018-09-28T19:20:00+05:30
 ---
-
 After developing many tiny to large enterprise scale applications (tools, web apps, services etc.) using the `.NET Framework` for many years, I've been working with `.NET Core` framework for some time now. I've made some small applications from scratch, using the `.NET Core 2.0` framework, and also ported some existing, moderately large `.NET` enterprise applications to the `.NET Core 2.0` framework.
 
 #### A series of articles on .NET Core 2.0

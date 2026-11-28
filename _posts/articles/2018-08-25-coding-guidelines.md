@@ -9,9 +9,8 @@ comments: true
 share: true
 published: true
 ---
-
-**Note:** I wrote this coding specifications for entry/mid level developers of my team, during 2013-14. It was meant to help developers write better code, and also to help peers review code more efficiently. Parts of it might be outdated now, but most of the ideas and practices still apply. Sharing the document as-is.
-{: .notice--info}
+> **Note:** I wrote this coding specifications for entry/mid level developers of my team, during 2013-14. It was meant to help developers write better code, and also to help peers review code more efficiently. Parts of it might be outdated now, but most of the ideas and practices still apply. Sharing the document as-is.
+{: .prompt-info }
 
 <hr />
 

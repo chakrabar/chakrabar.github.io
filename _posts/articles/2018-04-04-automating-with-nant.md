@@ -6,12 +6,11 @@ date: 2018-04-04
 tags: [nant, nantcontrib, dotnet, automation, build, tasks, installation, setup]
 categories: articles
 image:
-  feature: posts/misc/nant_script2.png
+  path: /images/posts/misc/nant_script2.png
 comments: true
 share: true
-modified: 2018-04-17T20:30:00+05:30
+last_modified_at: 2018-04-17T20:30:00+05:30
 ---
-
 ###### What is NAnt
 
 `NAnt` is an automated build tool for `.NET` based applications. That means, you can write some scripts in NAnt and let it build your projects without any manual intervention. You can also trigger the script from batch jobs for CI (Continuous Integration) systems.
@@ -60,8 +59,8 @@ NAnt has binary and source distributions. Binary is enough to setup and run buil
 "C:\nant\bin\NAnt.exe" %*
 ```
 
-**Note:** The NAnt configuration is present in _"C:\nant\bin\NAnt.exe.config"_ (based on your installation path). You can check and change some configurations, if needed e.g. default .NET framework. Also, **global properties** can be set in this file.
-{: .notice--info}
+> **Note:** The NAnt configuration is present in _"C:\nant\bin\NAnt.exe.config"_ (based on your installation path). You can check and change some configurations, if needed e.g. default .NET framework. Also, **global properties** can be set in this file.
+{: .prompt-info }
 
 ###### Installing NAntContrib
 
@@ -86,8 +85,8 @@ When NAnt runs a build script, for each task it runs the code from the installed
 
 But that may not work, as it didn't for me!
 
-**Note:** You'll most probably get an error like "Failure scanning CollectionGen.dll for extensions. Could not load file or assembly 'Microsoft.VSDesigner, Version=7.0.3300.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a' or one of its dependencies. The system cannot find the file specified."
-{: .notice--danger}
+> **Note:** You'll most probably get an error like "Failure scanning CollectionGen.dll for extensions. Could not load file or assembly 'Microsoft.VSDesigner, Version=7.0.3300.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a' or one of its dependencies. The system cannot find the file specified."
+{: .prompt-danger }
 
 Unfortunately the solution is not clear from the official documentation. Here _**you'll need some weird wizard skills to make it work!!**_ Thanks to posts like [this](http://byatool.com/lessons/how-to-installusing-nantcontrib-because-the-documentation-sucks/) and [this](https://sourceforge.net/p/nantcontrib/bugs/84/) for the solution.
 
@@ -118,8 +117,8 @@ Each `NAnt` build file is an `XML` file with bunch of command and configuration.
 * Value of a property can be passed as command line argument while running NAnt as `-D:prop.name=value`. Properties can also be set to be read-only by specifying `readonly="true"`
 * Changing value of a property in the script is like declaring the same property again with new value
 
-**Note:** The properties those are set with command-line arguments become `read-only`, and cannot be modified inside the NAnt script.
-{: .notice--info}
+> **Note:** The properties those are set with command-line arguments become `read-only`, and cannot be modified inside the NAnt script.
+{: .prompt-info }
 
 ###### `<target>`
 
@@ -190,8 +189,8 @@ The above script produces output like this
 
 ![Image](/images/posts/misc/output.png)
 
-**Note:** If no default target is mentioned in .build file and no target specified as command-line argument, NAnt will simply exit without doing anything.
-{: .notice--warning}
+> **Note:** If no default target is mentioned in .build file and no target specified as command-line argument, NAnt will simply exit without doing anything.
+{: .prompt-warning }
 
 #### Building a .NET project
 
@@ -205,8 +204,8 @@ There is a `<solution>` task that can directly build a solution or one or more p
 
 The limitation of the `<solution>` task is, it cannot build solutions that are created with Visual Studio versions later that 2003! So, for those projects, the easiest solution is to use the `<msbuild>` task from NAntContrib. See this [NAntContrib MSBuild reference](http://nantcontrib.sourceforge.net/release/0.85/help/tasks/msbuild.html).
 
-**Note:** While building a newer (VS 2012+) solution file (generally a MVC web project) with NAntContrib `msbuild` task, you may face this error: "[msbuild] err or MSB4019: The imported project "C:\Program Files (x86)\MSBuild\Microsoft \VisualStudio\v11.0 \WebApplications \Microsoft.WebApplication.targets" was not found. Confirm that the path in the \<Import\> declaration is correct, and that the file exists on disk."
-{: .notice--danger}
+> **Note:** While building a newer (VS 2012+) solution file (generally a MVC web project) with NAntContrib `msbuild` task, you may face this error: "[msbuild] err or MSB4019: The imported project "C:\Program Files (x86)\MSBuild\Microsoft \VisualStudio\v11.0 \WebApplications \Microsoft.WebApplication.targets" was not found. Confirm that the path in the \<Import\> declaration is correct, and that the file exists on disk."
+{: .prompt-danger }
 
 This happens for a target mismatch with MSbuild versions, as explained [here](https://stackoverflow.com/questions/3980909/microsoft-webapplication-targets-was-not-found-on-the-build-server-whats-your) and [here](https://stackoverflow.com/questions/17433904/v11-0-webapplications-microsoft-webapplication-targets-was-not-found-when-file-a). There are two solutions to the problem.
 

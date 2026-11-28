@@ -6,12 +6,11 @@ date: 2018-04-12
 tags: [nant, nantcontrib, dotnet, automation, buildfile, tasks, ci, cd, cicd]
 categories: articles
 image:
-  feature: posts/misc/nant_script.png
+  path: /images/posts/misc/nant_script.png
 comments: true
 share: true
-modified: 2018-05-07T22:30:00+05:30
+last_modified_at: 2018-05-07T22:30:00+05:30
 ---
-
 This post is a continuation of **[Automating tasks with NAnt](/articles/automating-with-nant/)**, read that first to understand what is NAnt and why to use it.
 
 This post just shows a sample NAnt script that can be used as part of a CI (Continuous Integration) system for .NET projects. It does the following tasks
@@ -43,8 +42,8 @@ I'll not go into detailed explanation of the script as it is mostly self-explana
 * Finally it creates a compressed artifact package and loads to `Nexus` for later use.
 * `MSBuild` is executed same way with `exec` task, directly running the `msbuild.exe`. It uses local copy of MSBuild to compile a .NET solution. Do not forget to set the correct value of `${latest.msbuild}` to the path of desired MSBuild executable.
 
-**Note:** Since this script _"restarts"_ the IIS application pool as part of the web deployment process, the script needs to be run in _admin mode_, unless that task is skipped.
-{: .notice--info}
+> **Note:** Since this script _"restarts"_ the IIS application pool as part of the web deployment process, the script needs to be run in _admin mode_, unless that task is skipped.
+{: .prompt-info }
 
 #### The script
 
@@ -261,11 +260,11 @@ I'll not go into detailed explanation of the script as it is mostly self-explana
 </project>
 ```
 
-**Note:** The script uses both **NAnt** & **NAntContrib** to be installed on the system. See [this](/articles/automating-with-nant/) for setup help. Also, to use the full script, you needs to have this tools installed too - [SVN](https://tortoisesvn.net/downloads.html), [NUnit](http://nunit.org/docs/2.4/installation.html), [OpenCover](https://github.com/opencover/opencover/releases), [MSBuild](https://github.com/Microsoft/msbuild/releases), [SonarQube MSBuild runner](https://docs.sonarqube.org/display/SCAN/Analyzing+with+SonarQube+Scanner+for+MSBuild), [curl](https://curl.haxx.se/download.html).
-{: .notice--info}
+> **Note:** The script uses both **NAnt** & **NAntContrib** to be installed on the system. See [this](/articles/automating-with-nant/) for setup help. Also, to use the full script, you needs to have this tools installed too - [SVN](https://tortoisesvn.net/downloads.html), [NUnit](http://nunit.org/docs/2.4/installation.html), [OpenCover](https://github.com/opencover/opencover/releases), [MSBuild](https://github.com/Microsoft/msbuild/releases), [SonarQube MSBuild runner](https://docs.sonarqube.org/display/SCAN/Analyzing+with+SonarQube+Scanner+for+MSBuild), [curl](https://curl.haxx.se/download.html).
+{: .prompt-info }
 
-**Tips:** If your script is becoming big, you can break it down to multiple .build files and include them in the main file with `<include>`. And, to fail a target based on custom logic, you can use a `<fail>` task with the logic. See example below.
-{: .notice--success}
+> **Tips:** If your script is becoming big, you can break it down to multiple .build files and include them in the main file with `<include>`. And, to fail a target based on custom logic, you can use a `<fail>` task with the logic. See example below.
+{: .prompt-tip }
 
 ```xml
 <?xml version="1.0"?>

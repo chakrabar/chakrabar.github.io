@@ -9,7 +9,6 @@ comments: true
 share: true
 published: false
 ---
-
 **BTW: Use Fira Code fonts**
 
 # Technical discussion experience

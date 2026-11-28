@@ -7,9 +7,8 @@ tags: [tech, csharp, dotnet, async, asynchronous, tasks, threading, TPL]
 categories: articles
 comments: true
 share: true
-modified: 2018-02-23T22:11:53+05:30
+last_modified_at: 2018-02-23T22:11:53+05:30
 ---
-
 Here, we'll look at how we can make our .NET application more efficient and better responsive to users.
 
 #### [1] The problem
@@ -38,10 +37,10 @@ In .NET (framework version 4.0 and above) we have three high level options
 
 We'll discuss async-await later, which is a comparatively newer concept. Before making our choice, let's understand what are threads and tasks.
 
-A **`thread`** is a low level construct and roughly represents an actual OS-level thread.
-{: .notice--info}
-A **`task`** is a .NET abstraction that basically represents _a promise_ of a separate work, that'll be completed in future.
-{: .notice--info}
+> > A **`thread`** is a low level construct and roughly represents an actual OS-level thread.
+> {: .prompt-info }
+> A **`task`** is a .NET abstraction that basically represents _a promise_ of a separate work, that'll be completed in future.
+{: .prompt-info }
 
 A `Task<T>` is nothing but a task that comes with _promise_ of returning a value of type `T` when the task completes.
 
@@ -134,11 +133,11 @@ public void DoAsyncWorkMethod()
 }
 ```
 
-**Note:** Doing a `new Thread(...).Start()` actually creates and starts a new `Thread`. But doing a `Task.Run(...)` simply _queues_ the work on `ThreadPool`. Then ThreadPool manages the work, assigns the work to a thread from the pool when available.
-{: .notice--info}
+> **Note:** Doing a `new Thread(...).Start()` actually creates and starts a new `Thread`. But doing a `Task.Run(...)` simply _queues_ the work on `ThreadPool`. Then ThreadPool manages the work, assigns the work to a thread from the pool when available.
+{: .prompt-info }
 
-**Note:** Important thing to remember here is, the way `Task` and modern `ThreadPool` are created, they are pretty much _multi-core aware_. That means, if there are multiple CPU available in the system, tasks will try to utilize them in an efficient way.
-{: .notice--info}
+> **Note:** Important thing to remember here is, the way `Task` and modern `ThreadPool` are created, they are pretty much _multi-core aware_. That means, if there are multiple CPU available in the system, tasks will try to utilize them in an efficient way.
+{: .prompt-info }
 
 #### [5] Starting new Task choices
 
@@ -150,8 +149,8 @@ Now that we are mostly convinced that we want to use Tasks to do stuffs asynchro
 
 They all seem to do pretty much the same thing! Which one to use? 
 
-**TL;DR** Stick to `Task.Run()` unless you need specific customization like `LongRunning` process or a non-default `TaskScheduler` or synchronizing child tasks with parent etc. If those are required, use `Task.Factory.StartNew()`.
-{: .notice--success}
+> **TL;DR** Stick to `Task.Run()` unless you need specific customization like `LongRunning` process or a non-default `TaskScheduler` or synchronizing child tasks with parent etc. If those are required, use `Task.Factory.StartNew()`.
+{: .prompt-tip }
 
 First, let's understand one thing, **a Task only executes once** and should be scheduled only once. This needs synchronization to avoid race condition where multiple threads try to start a task (think `new Task()`). Now, as `Task.Factory.StartNew` first starts the task then returns a reference, this is safe and saves the synchronization cost (internal to CLR). The reason is, once a task has been started, any call to that task again to `Start()` will simply fail. So, use `Task.Factory.StartNew()` over `new Task().Start()`.
 
@@ -210,8 +209,8 @@ public void DoAsyncWorkMethod()
 }
 ```
 
-**Note:** Using `task.Result` directly after starting a task makes the process synchronous, that the current thread waits for the task to complete.
-{: .notice--warning}
+> **Note:** Using `task.Result` directly after starting a task makes the process synchronous, that the current thread waits for the task to complete.
+{: .prompt-warning }
 
 ```cs
 //INCORRECT DoAsyncWorkMethod
@@ -295,8 +294,8 @@ public void DoAsyncWork_5()
 }
 ```
 
-**Note:** The exception returned by `task.Exception` is of type `AggregateException`, that actually wraps one or more errors that occur during the task execution. It has a collection of actual exceptions in `InnerExceptions` property. If we know there can be just one exception (we are very sure what all things that code is doing), we can simply use `InnerExceptions[0]`.
-{: .notice--info}
+> **Note:** The exception returned by `task.Exception` is of type `AggregateException`, that actually wraps one or more errors that occur during the task execution. It has a collection of actual exceptions in `InnerExceptions` property. If we know there can be just one exception (we are very sure what all things that code is doing), we can simply use `InnerExceptions[0]`.
+{: .prompt-info }
 
 In the `DoAsyncWork_5()` example we use a `task.Wait()` call. This actually halts the current thread and waits for the task to complete. Just like above (sample) code, if we do a `Wait()` immediately after running a task, that'll basically behave as a synchronous work. Ideally, you'll do other stuffs before waiting for the task. Also, if the task throws exception, that can be caught on the `Wait()`. To wait for multiple tasks to complete, use `WaitAll(tasks)`.
 
@@ -306,8 +305,8 @@ Task is an abstraction that, most of the times, uses some thread to run the oper
 
 When a new task is run, it is managed and synchronized by the CLR. The new task (generally) runs on a `ThreadPool` thread. And even the continuation task is assigned to another thread from the thread pool. So, in the following code, 3 threads would get involved.
 
-**Note:** One can use the `ManagedThreadId` property of static `Thread.CurrentThread` to see the CLR thread ID of the currently executing thread. Useful for debugging.
-{: .notice--info}
+> **Note:** One can use the `ManagedThreadId` property of static `Thread.CurrentThread` to see the CLR thread ID of the currently executing thread. Useful for debugging.
+{: .prompt-info }
 
 ```cs
 public void DoAsyncWork_3()
@@ -353,8 +352,8 @@ Setting `ConfigureAwait(false)` explicitly tells to try run the continuation on 
 
 To be able to cancel a task, we need to start a task with a cancellation token. Then cancellation can be requested on the token source later. 
 
-**Note:** Just requesting a cancellation does not guarantee and immediate cancellation of the task, or even any response at all. It is up to the underlying task code to periodically check for cancellation request and respond accordingly.
-{: .notice--warning}
+> **Note:** Just requesting a cancellation does not guarantee and immediate cancellation of the task, or even any response at all. It is up to the underlying task code to periodically check for cancellation request and respond accordingly.
+{: .prompt-warning }
 
 ```cs
 private void CancellableWork(CancellationToken cancellationToken)

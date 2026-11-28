@@ -8,9 +8,8 @@ categories: articles
 comments: true
 share: true
 published: true
-modified: 2023-01-03T01:00:00+05:30
+last_modified_at: 2023-01-03T01:00:00+05:30
 ---
-
 ## The new _Windows Terminal_
 
 Now the preview version for Windows 10 terminal is available to [download](https://www.microsoft.com/en-us/p/windows-terminal-preview/9n0dx20hk701?activetab=pivot:overviewtab) from Microsoft store. You could also build it from the source code on [GitHub](https://github.com/microsoft/terminal).
@@ -34,8 +33,8 @@ Some of the main features:
 
 ![Image](/images/posts/misc/terminal.png)
 
-**NOTE:** The terminal and it's setup has changed a lot since I first wrote this article in 2019. Here is a quick guide to setting up Windows Terminal in 2023. The section after that (2020 edition) is kept for historical reference only!
-{: .notice--info}
+> **NOTE:** The terminal and it's setup has changed a lot since I first wrote this article in 2019. Here is a quick guide to setting up Windows Terminal in 2023. The section after that (2020 edition) is kept for historical reference only!
+{: .prompt-info }
 
 ## Setting up Windows Terminal in 2023
 
@@ -69,8 +68,8 @@ oh-my-posh init pwsh --config "$env:POSH_THEMES_PATH\jandedobbeleer.omp.json" | 
 ```
 12. Optional, but you can get the newer `cross-platform PowerShell 7.3` or later [from](https://learn.microsoft.com/en-us/powershell/scripting/install/installing-powershell-on-windows?view=powershell-7.3#winget) and use it as the default CLI via Terminal settings. It has a lot of neat features including command auto-completion! Also note that, for PS7, the commands will need to be run again from PS7 terminal & setting up $PROFILE like above. In my PS7 profile file, I just have this one line: `oh-my-posh init pwsh --config "$env:POSH_THEMES_PATH\acomposh.arghya.json" | Invoke-Expression`
 
-NOTE: Totally optional, but you can customize and create your own oh-my-posh theme. You can take any one of the json files from the themes folder as base and update that. For example, I created my `acomposh.arghya.json` based on the default `M365Princess.omp.json` theme. To use this custom theme or any other theme, just update the `$PROFILE` file with the theme file name e.g. `oh-my-posh init pwsh --config "$env:POSH_THEMES_PATH\acomposh.arghya.json" | Invoke-Expression`. I have given my theme file below:
-{: .notice--info}
+> NOTE: Totally optional, but you can customize and create your own oh-my-posh theme. You can take any one of the json files from the themes folder as base and update that. For example, I created my `acomposh.arghya.json` based on the default `M365Princess.omp.json` theme. To use this custom theme or any other theme, just update the `$PROFILE` file with the theme file name e.g. `oh-my-posh init pwsh --config "$env:POSH_THEMES_PATH\acomposh.arghya.json" | Invoke-Expression`. I have given my theme file below:
+{: .prompt-info }
 
 ### acomposh.arghya.json
 
@@ -189,15 +188,15 @@ NOTE: Totally optional, but you can customize and create your own oh-my-posh the
 ## Settings hints to help configure your own terminal (2020 edition)
 
 
-**Note:** See update later for the latest settings. The profile settings has been updated since `v0.11`.
-{: .notice--warning}
+> **Note:** See update later for the latest settings. The profile settings has been updated since `v0.11`.
+{: .prompt-warning }
 
 So when you [download](https://www.microsoft.com/en-us/p/windows-terminal-preview/9n0dx20hk701?activetab=pivot:overviewtab) and install it from the Microsoft Store, it's all ready for use. But to use it to it's potential and you taste, you need to make some adjustments.
 
 I guess in future they'll provide some UI for the settings, but currently it's a bare bone `JSON` file. To make any changes, you'll have to update the JSON file manually. For that, click on the drodown button on the top-right corner and select `Settings`. It'll open the `profile.json` file that hosts all the settings. It's just a text file, so you can edit it with any text editor and save it. That's it! It'll immediately update the terminal with the changes.
 
-**Note:** You need Windows 10 version 18362.0 or higher for the new Windows Terminal to work. If you don't have that, update your Windows 10 OS first.
-{: .notice--info}
+> **Note:** You need Windows 10 version 18362.0 or higher for the new Windows Terminal to work. If you don't have that, update your Windows 10 OS first.
+{: .prompt-info }
 
 The settings file mainly have four sections
 

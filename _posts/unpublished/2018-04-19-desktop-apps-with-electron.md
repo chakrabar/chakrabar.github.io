@@ -9,7 +9,6 @@ comments: true
 share: true
 published: false
 ---
-
 # Quick facts
 
 * `Electron` was created by `GitHub` and open sourced (initially called _"Atom Shell"_)
@@ -52,8 +51,8 @@ published: false
 }
 ```
 
-**Tip:** While running the electron app, press `ctrl + shift + i` (or `F12`) to open the chromium debugger console!
-{: .notice--info}
+> **Tip:** While running the electron app, press `ctrl + shift + i` (or `F12`) to open the chromium debugger console!
+{: .prompt-info }
 
 # Processes & IPC
 

@@ -9,12 +9,11 @@ comments: true
 share: true
 published: false
 ---
-
 # TODO: Clean up, move extra stuffs to unpublished, publish a simple gist post
 # TODO: #2 simple post on flux architecture, usability & simplified implementation, with links to popular libraries
 
-**NOTICE:** This is a `Work-In-Progress` post, please do not read it yet! 🐌🐌🐌
-{: .notice--warning}
+> **NOTICE:** This is a `Work-In-Progress` post, please do not read it yet! 🐌🐌🐌
+{: .prompt-warning }
 
 # Basic idea of some modern front-end concepts
 
@@ -128,7 +127,6 @@ The main pieces that are generally put together to build `Web Component` are
 As these are native APIs supported by most modern browsers, and `polyfills` being available for others, they can be built with plain vanilla `JavaScript`. There are few good libraries as well, to write more functional maintainable code like `LitElements`, `Angular Elements` etc. Check [this](https://github.com/chakrabar/webcomponents) repo for some simple examples.
 
 ---
-
 ## All References
 
 ### Virtualization, OffScreenCanvas etc.

@@ -9,7 +9,6 @@ comments: true
 share: true
 published: false
 ---
-
 # Study notes
 
 ## Microservices

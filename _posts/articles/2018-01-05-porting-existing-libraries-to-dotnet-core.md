@@ -7,9 +7,8 @@ tags: [tech, dotnet, csharp, aspnet, dotnetcore, aspnetcore]
 categories: articles
 share: true
 comments: true
-modified: 2018-01-28T22:11:53+05:30
+last_modified_at: 2018-01-28T22:11:53+05:30
 ---
-
 This article is part of the [.NET Core Series](/articles/dotnet-core-2.0/). Go have a look at the other articles of this series, and run through the previous topics if not done already!
 
 Here we'll talk about porting an existing `.NET Framework` project to `.NET Core`.

@@ -6,12 +6,11 @@ date: 2018-07-08
 tags: [graphql, api, graph, webservice]
 categories: articles
 image:
-  feature: posts/misc/og-image-lg.jpg
+  path: /images/posts/misc/og-image-lg.jpg
 comments: true
 share: true
 published: false
 ---
-
 # Azure for .NET developers
 
 From pluralsight course "Developing with .NET on Microsoft Azure - Getting Started" by Scott Allen
@@ -137,8 +136,8 @@ An **App Service Plan** or _pricing tier_ ?? is like a configuration that determ
 
 I create plan: ac-web-plan-1 (Basic: 1 Small).
 
-**Note:** For ana analogy, the relationship between app service & app service plan is like a hosted web site & the hosting machine.
-{: .notice--info}
+> **Note:** For ana analogy, the relationship between app service & app service plan is like a hosted web site & the hosting machine.
+{: .prompt-info }
 
 Azure App Service can be **scaled up** or **scaled out** when needed. Apps in the same App Service Plan scale together. In scaling up, Azure seamlessly migrates to more powerful machine. In scaling out ??, it adds more VMs.
 
@@ -229,8 +228,8 @@ Basic benefits of deployment slot swap:
 2. Production deployments are very fast
 3. In case something still goes wrong, older version can be swapped back into production
 
-**Note:** If a site is deployed while it is being used, it sometimes fails to deploy as it cannot replace some of the files which are currently being used by the process. Make sure no one is using the site while it's being deployed (and stop it, if required!). This is another reason slots should be used for deployment.
-{: .notice--warning}
+> **Note:** If a site is deployed while it is being used, it sometimes fails to deploy as it cannot replace some of the files which are currently being used by the process. Make sure no one is using the site while it's being deployed (and stop it, if required!). This is another reason slots should be used for deployment.
+{: .prompt-warning }
 
 #### Monitoring
 
@@ -291,8 +290,8 @@ This **"Project Kudu"** gives a lot of information about the server and environm
 * Tools like file system explorer and "push zip to deploy"
 * Debug console to access the file system and run command/powershell in the server
 
-**Note:** When a new web app is deployed to a Azure App Service, the Kudu service inspects the app and figures out what type of app it is e.g. .NET, .NET Core, Node etc. Based on that it creates deployment scripts and deploys the app. If required (e.g. custom copy of files), the deployment script can be edited and updated.
-{: .notice--info}
+> **Note:** When a new web app is deployed to a Azure App Service, the Kudu service inspects the app and figures out what type of app it is e.g. .NET, .NET Core, Node etc. Based on that it creates deployment scripts and deploys the app. If required (e.g. custom copy of files), the deployment script can be edited and updated.
+{: .prompt-info }
 
 #### Remote debugging Azure apps
 
@@ -357,8 +356,8 @@ Relative scale - for a standard production site with ~25k page views per day, wh
 
 SQL elastic pool for databases - if you are using multiple databases, you can create a pool of resources and distribute among the databases, it'll elastically adjust to uneven spikes of traffics among the databases.
 
-**Note:** As a general practice with any appsettings, when you host your application on Azure, you do not hardcode the SQL Azure connection string in the settings. Let it have local or development connection. In your Azure App Service application settings, override the setting value with the actual SQL Azure connection string, inside Azure. Ideally you should make it a slot setting (slot = a deployment environment), so that you can connect to different databases for dev, staging, production etc.
-{: .notice--info}
+> **Note:** As a general practice with any appsettings, when you host your application on Azure, you do not hardcode the SQL Azure connection string in the settings. Let it have local or development connection. In your Azure App Service application settings, override the setting value with the actual SQL Azure connection string, inside Azure. Ideally you should make it a slot setting (slot = a deployment environment), so that you can connect to different databases for dev, staging, production etc.
+{: .prompt-info }
 
 ## Azure Cosmos DB
 
@@ -377,8 +376,8 @@ Cosmos DB Account (provides URI to connect through clients)
     = Collections (at this level we decide for price on each collection, in RU/s)
 	    = Documents (stores the actual data)
 
-**Note:** Understand that a collection is not a table. Cosmos DB is schema-less, so a collection can hold any number & types of documents with any structure of data. If we think about when to create new/separate collections, it basically comes down to computing power or capacity. Like high performance collections and low performance collections.
-{: .notice--info}
+> **Note:** Understand that a collection is not a table. Cosmos DB is schema-less, so a collection can hold any number & types of documents with any structure of data. If we think about when to create new/separate collections, it basically comes down to computing power or capacity. Like high performance collections and low performance collections.
+{: .prompt-info }
 
 RU = Request Unit. 1 RU = cost to read 1 KB document over http
 
@@ -448,8 +447,8 @@ Storage account
 
 Create a new storage account with details like - location (e.g. East US), subscription, resource group, type of disk (HDD or SSD), etc. I created a new account "accoolstore.core.windows.net".
 
-**Note:** One thing to note here is, there is actually no concept of sub-folders in containers, but the effect can be simulated by create more containers with path-like names e.g. main, main/secondary, main/secondary/tertiary etc.
-{: .notice--info}
+> **Note:** One thing to note here is, there is actually no concept of sub-folders in containers, but the effect can be simulated by create more containers with path-like names e.g. main, main/secondary, main/secondary/tertiary etc.
+{: .prompt-info }
 
 Use [Azure Pricing calculator](https://azure.microsoft.com/en-in/pricing/calculator/) to estimate costs and decide on resources.
 
@@ -486,8 +485,8 @@ Azure Functions is a different type of PaaS service from Microsoft Azure that su
 
 > Azure Functions are an event-based serverless compute experience to accelerate your development. Scale based on demand and pay only for the resources you consume.
 
-The concept of **Serverless computing**, from a very high level is, you run your applications without any servers. But obviously you need servers to do any processing, respond to request or store data, however small that is. The very basic idea behind "server-less" is _you don't own any servers_. So you use PaaS and SaaS combination to fulfil your application needs. For few things, you can use existing SaaS solutions and call 3rd-party APIs, for data needs you use some cloud data PaaS service. Finally for your domain specific custom things, you write small pieces of functions that you can directly host on some cloud PaaS as online executable functions. Some of the popular cloud services to host them are `Azure Functions` & `AWS Lambda`.
-{: .notice--info}
+> The concept of **Serverless computing**, from a very high level is, you run your applications without any servers. But obviously you need servers to do any processing, respond to request or store data, however small that is. The very basic idea behind "server-less" is _you don't own any servers_. So you use PaaS and SaaS combination to fulfil your application needs. For few things, you can use existing SaaS solutions and call 3rd-party APIs, for data needs you use some cloud data PaaS service. Finally for your domain specific custom things, you write small pieces of functions that you can directly host on some cloud PaaS as online executable functions. Some of the popular cloud services to host them are `Azure Functions` & `AWS Lambda`.
+{: .prompt-info }
 
 Azure functions are mostly used to
 
@@ -506,8 +505,8 @@ A function app can have one or more functions. While setting up functions, it ha
 2. Proxies - light-weight proxy between client and an Azure backend. The backend is generally some API or website on App Service. The proxy sits between the client and the Azure backend and can manipulate incoming requests or outgoing responses, like adding query string or headers, or modifying the response body. 
 3. Slots - deployment slots just like Azure App Service
 
-**Note:** The proxy function is still a functions, and the backend is optional in proxy function. If not used, a request to the proxy URI will produce response as defined in the function. If a backend is defined, then the function can use the response from the backend and make modifications on top of that.
-{: .notice--info}
+> **Note:** The proxy function is still a functions, and the backend is optional in proxy function. If not used, a request to the proxy URI will produce response as defined in the function. If a backend is defined, then the function can use the response from the backend and make modifications on top of that.
+{: .prompt-info }
 
 To create a new function within the function app, click on crate. select type of function (e.g. HTTP trigger), select language, give a name, select authorization level* & click create. It'll open an editable code.
 

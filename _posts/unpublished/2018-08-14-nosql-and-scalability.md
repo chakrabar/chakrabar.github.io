@@ -9,7 +9,6 @@ comments: true
 share: true
 published: false
 ---
-
 # NoSQL databases
 
 ...[from](https://www.linkedin.com/learning/learning-nosql-databases)
@@ -172,8 +171,8 @@ Generally, the data to node mapping is done by a method like **_simple hashing_*
 * Another way can be categories, like in a book database they can be partitioned as fiction, biography, science etc.
 * Or by _simple hashing_ like in general hash tables : **hash a key field, then index_of_node = hash % number_of_nodes**
 
-**Note:** Simple hashing works for systems like _memory caching_, where implicit re-hashing is possible as all nodes have all data. But it does not work for persistent storage systems, because the whole dataset has to be re-shuffled as a result of re-hashing. They need some dynamic method like _consistent hashing_.
-{: .notice--info}
+> **Note:** Simple hashing works for systems like _memory caching_, where implicit re-hashing is possible as all nodes have all data. But it does not work for persistent storage systems, because the whole dataset has to be re-shuffled as a result of re-hashing. They need some dynamic method like _consistent hashing_.
+{: .prompt-info }
 
 ## Consistent hashing
 

@@ -9,7 +9,6 @@ comments: true
 share: true
 published: false
 ---
-
 # Continuous Integration
 
 Integration of source control, automated build, unit test etc. (maybe deployment)

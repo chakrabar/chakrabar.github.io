@@ -6,13 +6,12 @@ date: 2020-05-23
 tags: [dev, programming, web, api, services, webservice, rest, microservices, soa]
 categories: articles
 image:
-  feature: posts/services/office-wework-8.jpg
+  path: /images/posts/services/office-wework-8.jpg
 comments: true
 share: true
 published: true
-modified: 2020-08-20T00:30:15+05:30
+last_modified_at: 2020-08-20T00:30:15+05:30
 ---
-
 # Foldable micro-services
 
 In this short article I'll describe an _approach for building a set of services, which can be deployed as separate services, or a single service with multiple end-points, without any major change in code_.
@@ -25,8 +24,8 @@ We can say this is a `design pattern`, but I'd rather think of this just as a de
 
 Following is a design approach for the problem statement above that worked for us, and I guess it might help others as well.
 
-**Note:** This pattern applies ONLY to the scenario described above, and it is NOT a generic micro-services pattern! Do NOT follow this pattern if your scenario/need is different. This comes with a few constraints, one being coupling to a single programming language/platform. If you want to build separate services on different _"programming stacks"_, this will not work.
-{: .notice--info}
+> **Note:** This pattern applies ONLY to the scenario described above, and it is NOT a generic micro-services pattern! Do NOT follow this pattern if your scenario/need is different. This comes with a few constraints, one being coupling to a single programming language/platform. If you want to build separate services on different _"programming stacks"_, this will not work.
+{: .prompt-info }
 
 ## Foldable services architecture - Rationale
 
@@ -72,8 +71,8 @@ This is what we want from our services
 
 ![Image](/images/posts/services/FoldableServices_1.jpg)
 
-**Note:** Why should the `API Facade` or `API Layer` (below) should implement `API Contracts`, when `API Functions` already implements them? Well, the functions layer actually implements the functionalities defined in the contracts. The upper layers (facade & API layer), doesn't necessarily need to implement the contracts. The only reason this is recommended is, so that there is never a discrepency between the functions & API layer. They should always have the exact same _"shape"_ (function signatures), and the above layer should directly expose the functions layer without ANY extra code, except infrastructure related ones.
-{: .notice--info}
+> **Note:** Why should the `API Facade` or `API Layer` (below) should implement `API Contracts`, when `API Functions` already implements them? Well, the functions layer actually implements the functionalities defined in the contracts. The upper layers (facade & API layer), doesn't necessarily need to implement the contracts. The only reason this is recommended is, so that there is never a discrepency between the functions & API layer. They should always have the exact same _"shape"_ (function signatures), and the above layer should directly expose the functions layer without ANY extra code, except infrastructure related ones.
+{: .prompt-info }
 
 ### Design 02: Distributed deployment
 

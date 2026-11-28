@@ -6,12 +6,11 @@ date: 2018-07-07
 tags: [graphql, api, graph, webservice]
 categories: articles
 image:
-  feature: posts/misc/og-image-lg.jpg
+  path: /images/posts/misc/og-image-lg.jpg
 comments: true
 share: true
 published: true
 ---
-
 # GraphQL
 
 The term `GraphQL` has been around for quite a while, but still it is not very clear to many developers what it really is! At least it wasn't for me. Also, many people relate GraphQL and Graph Databases, which are actually not related in any way! Some of the definitions on the internet can also be confusing! So let's just try simplify the terminology & wrap our head around the basic concepts, and see if it can help us solve some of our real life problems.
@@ -72,8 +71,8 @@ query {
 }
 ```
 
-**Note:** With GraphQL you can build a _**smart API with just one endpoint**_. On the same endpoint, client can request any data that it wants, and the server responds with that exact data in the same requested format.
-{: .notice--info}
+> **Note:** With GraphQL you can build a _**smart API with just one endpoint**_. On the same endpoint, client can request any data that it wants, and the server responds with that exact data in the same requested format.
+{: .prompt-info }
 
 The name _"GraphQL"_ came from the idea, that it lets you _"query"_ (QL = Query Language) through the nested structure of data, which is like a _"graph"_. Generally, it also supports _mutation_ or data update.
 
@@ -121,8 +120,8 @@ So when the server receives the query, it parses and executes the query. If some
 
 Generally it produces a bunch of smaller queries to fulfil individual fields requested in the query. Then the execution engine tries to run all the queries in most efficient manner, concurrently and combines them back to produce the final result. This result is sent back to the client in the original requested format, generally as `JSON`.
 
-**Note:** There is no constraint on the source of data. For example, it's totally fine to get some audit records from a SQL Server database, user document from MongoDB and transaction details from another API.
-{: .notice--info}
+> **Note:** There is no constraint on the source of data. For example, it's totally fine to get some audit records from a SQL Server database, user document from MongoDB and transaction details from another API.
+{: .prompt-info }
 
 The actual implementation of the resolver is technology specific. But again, without going into a specific technology or language, a **`resolver`** is a function for each field in the schema, that defines how to fetch the data for that field. Each field resolver function can fetch the data directly from a database, or from the data already fetched for the parent type, or get it from filesystem or another API or any possible source.
 

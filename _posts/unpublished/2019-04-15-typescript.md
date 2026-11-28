@@ -9,7 +9,6 @@ comments: true
 share: true
 published: false
 ---
-
 ## `TypeScript`
 
 Source of information is [Pluralsight course](https://app.pluralsight.com/library/courses/typescript-in-depth/table-of-contents).

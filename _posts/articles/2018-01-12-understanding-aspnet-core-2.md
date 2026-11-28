@@ -7,9 +7,8 @@ tags: [tech, mvc, dotnet, csharp, aspnet, dotnetcore, aspnetcore]
 categories: articles
 share: true
 comments: true
-modified: 2018-02-07T22:11:53+05:30
+last_modified_at: 2018-02-07T22:11:53+05:30
 ---
-
 This article is part of the [.NET Core Series](/articles/dotnet-core-2.0/). Go have a look at the other articles of this series, and run through the previous topics if not done already!
 
 The **ASP.NET** is the _classic_ web application development framework based on `.NET` framework. An `ASP.NET Core` application is nothing but an ASP.NET Web application that targets `.NET Core`. While the class files and code structure (it's still good ol' C#), remains pretty much the same, the web infrastructure has changed a lot since the _classic ASP.NET_! Like the rest of .NET Core, ASP.NET Core is also written from scratch and has all the attributes of [.NET Core](/articles/what-is-new-in-dotnet-core/).

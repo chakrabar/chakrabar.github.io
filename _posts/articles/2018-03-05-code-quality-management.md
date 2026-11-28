@@ -6,14 +6,12 @@ date: 2018-03-05
 tags: [tech, codequality, staticanalysis, codemetrics, tools, sonar, sonarqube]
 categories: articles
 image:
-  feature: posts/sonarqube/lynda-checklist.jpg
-  credit: Lynda.com
-  creditlink: https://www.lynda.com/Developer-Programming-Foundations-tutorials/Foundations-Programming-Software-Quality-Assurance/126119-2.html
+  path: /images/posts/sonarqube/lynda-checklist.jpg
+  alt: "Image credit: Lynda.com"
 comments: true
 share: true
-modified: 2018-03-27T22:10:00+05:30
+last_modified_at: 2018-03-27T22:10:00+05:30
 ---
-
 **Quality of software**
 
 If you have ever worked on a large software application that does complex processing and is being developed by a big team, you'd know the complexities of maintaining high quality of the software. We as software development teams do lot of things to maintain the application with high standards but still almost all teams struggle with it. In this post we'll look at some basic problems with software code, and some ways that can help us tackle the problems.
@@ -66,8 +64,8 @@ we'll briefly look at some of the common practices to manage code quality issues
 * Security hackers to test vulnerabilities
 * Code analysis tools
 
-**Note:** *Some of the very popular tools for end to end functional testing (some of them support BDD too) are - [Selenium](https://www.seleniumhq.org/),  [Cucumber](https://cucumber.io/),  [SpecFlow](http://specflow.org/),  [Nightwatch.js](http://nightwatchjs.org/),  [TestCafé](https://testcafe.devexpress.com/),  [Protractor](http://www.protractortest.org/#/),  [SauceLabs](https://saucelabs.com/),  [BrowserStack](https://www.browserstack.com/),  [CodedUI](https://github.com/icnocop/cuite)  etc.
-{: .notice--success}
+> **Note:** *Some of the very popular tools for end to end functional testing (some of them support BDD too) are - [Selenium](https://www.seleniumhq.org/),  [Cucumber](https://cucumber.io/),  [SpecFlow](http://specflow.org/),  [Nightwatch.js](http://nightwatchjs.org/),  [TestCafé](https://testcafe.devexpress.com/),  [Protractor](http://www.protractortest.org/#/),  [SauceLabs](https://saucelabs.com/),  [BrowserStack](https://www.browserstack.com/),  [CodedUI](https://github.com/icnocop/cuite)  etc.
+{: .prompt-tip }
 
 #### Tools for code analysis
 
@@ -101,8 +99,8 @@ Another huge benefit of the code analysis tools is that, they can be integrated 
 
 Continuous code analysis tools are ideally integrated into **Continuous Integration (CI)*** systems, so that analysis is done on each commit of code, and results are maintained as historical data.
 
-**Note:** *Some of the very popular CI/CD tools currently being used by the development/DevOps community are - [Travis CI](https://travis-ci.org/),  [Shippable](https://www.shippable.com/),  [VSTS](https://www.visualstudio.com/team-services/),  [Jenkins](https://jenkins.io/),  [GoCD](https://www.gocd.org/)  etc.
-{: .notice--success}
+> **Note:** *Some of the very popular CI/CD tools currently being used by the development/DevOps community are - [Travis CI](https://travis-ci.org/),  [Shippable](https://www.shippable.com/),  [VSTS](https://www.visualstudio.com/team-services/),  [Jenkins](https://jenkins.io/),  [GoCD](https://www.gocd.org/)  etc.
+{: .prompt-tip }
 
 Ultimately it results in
 

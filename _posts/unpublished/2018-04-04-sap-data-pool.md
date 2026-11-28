@@ -9,7 +9,6 @@ comments: true
 share: true
 published: false
 ---
-
 # Initial questions
 
 1. Is it an existing system which we are trying to enhance, or it needs to be built from scratch?

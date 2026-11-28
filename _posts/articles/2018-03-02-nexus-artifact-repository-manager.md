@@ -7,11 +7,10 @@ tags: [tech, artifacts, nexus, package, artifactrepository, repository]
 categories: articles
 comments: true
 share: true
-modified: 2018-03-26T22:16:30+05:30
+last_modified_at: 2018-03-26T22:16:30+05:30
 image:
-  feature: posts/code-spring-2.jpg
+  path: /images/posts/code-spring-2.jpg
 ---
-
 For those not familiar with the popular _"artifact repositories"_, it might sound like an unsual thing! But they are used all over the development community in many open source and commercial software projects, for many years now. Initially started mostly with Java world, they are now being used increasingly in many programming communities like .NET, Node, Ruby, Python, web development and more.
 
 So what is an **artifact repository manager**? Going by the standard definition
@@ -86,11 +85,11 @@ I'm using the current latest OSS version `3.9.0-01`. Here's the step-by-step ins
 
 ![Image](/images/posts/nexus/nexus-started.png)
 
-**Tip:** If you want to be able to run the `nexus.exe` commands from any directory, add the bin path to system environment variables. My Computer -> right-click -> Properties -> Advanced system settings -> Advanced tab -> Environment Variables -> edit the `PATH` variable and add `$install-dir\bin` path (e.g. _"C:\Nexus\nexus-3.9.0-01\bin"_).
-{: .notice--success}
+> **Tip:** If you want to be able to run the `nexus.exe` commands from any directory, add the bin path to system environment variables. My Computer -> right-click -> Properties -> Advanced system settings -> Advanced tab -> Environment Variables -> edit the `PATH` variable and add `$install-dir\bin` path (e.g. _"C:\Nexus\nexus-3.9.0-01\bin"_).
+{: .prompt-tip }
 
-**Note:** If it fails with an error like _"address already in use"_, that means the default URI `http://localhost:8081` is being used by some other application. So, we need to change the port.
-{: .notice--info}
+> **Note:** If it fails with an error like _"address already in use"_, that means the default URI `http://localhost:8081` is being used by some other application. So, we need to change the port.
+{: .prompt-info }
 
 To change the application port (I changed mine to _9876_)
 
@@ -105,8 +104,8 @@ If you log in with the admin user, you'll see additional option. The settings me
 
 ![Image](/images/posts/nexus/snapshot-delete-task.png)
 
-**Note:** For a production deployment, Nexus needs to be installed as a service, so that it can auto-restart and do other stuffs for more fail-safe operation. See instructions [here](https://books.sonatype.com/nexus-book/3.0/reference/install.html#service-windows).
-{: .notice--info}
+> **Note:** For a production deployment, Nexus needs to be installed as a service, so that it can auto-restart and do other stuffs for more fail-safe operation. See instructions [here](https://books.sonatype.com/nexus-book/3.0/reference/install.html#service-windows).
+{: .prompt-info }
 
 Also, to get automated mail alerts, setup the SMTP server in settings.
 
@@ -145,8 +144,8 @@ Authorization: Basic YWRtaW46YWRtaW4xMjM=
 # with the file data
 ```
 
-**Note:** For a REST call to PUT an artifact to raw-hosted repository, we need to add a filename (need not match the actual filename) to the uri path.
-{: .notice--info}
+> **Note:** For a REST call to PUT an artifact to raw-hosted repository, we need to add a filename (need not match the actual filename) to the uri path.
+{: .prompt-info }
 
 ![Image](/images/posts/nexus/postman-1.png)
 ![Image](/images/posts/nexus/postman-2.png)

@@ -6,13 +6,12 @@ date: 2020-02-29
 tags: [dev, programming, web, webdev, webassembly, wa, wasm, wasi, wat]
 categories: articles
 image:
-  feature: posts/webassembly/office-4.jpg
+  path: /images/posts/webassembly/office-4.jpg
 comments: true
 share: true
 published: true
-modified: 2020-03-01T22:00:00+05:30
+last_modified_at: 2020-03-01T22:00:00+05:30
 ---
-
 If you are a web developer, or a software developer in general, you must have heard of something called `WebAssembly` in last few years. If you did, but do not actually know what it is, and why you keep hearing about them - this post is for you. If you are already compiling your code into `wasm` and loading them into your `JavaScript` code, then you can happily skip.
 
 If you're in the first group, jump right in. Here, we'll try to understand what is `WebAssembly`, what is the context of it, the hype vs. the fact, and a bit of the future. You might have already come across bunch of articles, blog posts, tweets, videos & even conference talks about it, but still probably have no clue what it is? Is it a new tool, a design pattern or a shiny new JavaScript framework?
@@ -24,7 +23,7 @@ If you're in the first group, jump right in. Here, we'll try to understand what 
 _Wait, a what?_
 
 That's right! That's what `WebAssembly` is. Let us take this definition apart, and understand piece-by-piece
-![image-right](/images/posts/webassembly/Web_Assembly.png){: .pull-right}
+![image-right](/images/posts/webassembly/Web_Assembly.png){: .right}
 
 * It's a `new language`. It became the offical _**"fourth language for web"**_ on [5th December 2019](https://www.w3.org/2019/12/pressrelease-wasm-rec.html.en), i.e. after HTML, CSS & JavaScript
 * It's `binary`, so it is not really human readable (it's an _"assembly"_ language for the web)
@@ -51,8 +50,8 @@ Yes, `JavaScript` works, and it works pretty well. And there are really cool `JS
 
 BUT, there are issues with `JavaScript`, mainly with **`performance`**! It works fine for a standard web applications where small pieces of processing is done on the web, based on user interaction. Generally, the heavy processing is done on servers, and web interacts with them through `http` services. But it does not work well when lot of real-time processing is required, think of - image & video processing, 3D gaming, AR/VR etc.
 
-**NOTE:** JavaScript is an interpreted language i.e. at the run-time, each line of code is turned into machine code as it is encountered. This happens everytime, even the same line of code is executed multiple times (e.g. loops). This is inefficient. And there is no way to look at the whole code at once & ompimize. Also, the garbage collector cycles take it's time to run and free up memory, stalling the applications. Well, this is how JavaScript used to run traditionally. But the modern JavaScript engines use `JIT compiler` which partially compiles the code & has some performance improvements. But still it's not the best we could get, partly because of the `dynamic` nature of JavaScript. Learn more about them in this [series of posts by Lin Clark](https://hacks.mozilla.org/category/code-cartoons/a-cartoon-intro-to-webassembly/).
-{: .notice--success}
+> **NOTE:** JavaScript is an interpreted language i.e. at the run-time, each line of code is turned into machine code as it is encountered. This happens everytime, even the same line of code is executed multiple times (e.g. loops). This is inefficient. And there is no way to look at the whole code at once & ompimize. Also, the garbage collector cycles take it's time to run and free up memory, stalling the applications. Well, this is how JavaScript used to run traditionally. But the modern JavaScript engines use `JIT compiler` which partially compiles the code & has some performance improvements. But still it's not the best we could get, partly because of the `dynamic` nature of JavaScript. Learn more about them in this [series of posts by Lin Clark](https://hacks.mozilla.org/category/code-cartoons/a-cartoon-intro-to-webassembly/).
+{: .prompt-tip }
 
 Web has been an important medium of user interaction for software programs, and with modern SaaS & cloud applications, users are now enabled to do more & more stuffs on web. Users & developers, both want to be able to do more stuffs on web, and faster. And with frameworks like `Electron`, web apps can run like native apps on desktop, cross-platform. Now, apart from `JavaScript` being not-so-fast, always going over the network for any heavy processing & bringing back results, makes fast processing on web applications almost impossible.
 
@@ -63,8 +62,8 @@ Web has been an important medium of user interaction for software programs, and 
 
 With that, developers can write their code on high-performance languages like `C/C++` or `Rust` and compile them into `WebAssembly`. This `IR` code matches very closely with machine languages across hardwares. Now the browser (with `WebAssembly VM`s) can directly translate that into machine code & execute. This can make the code run real fast in near native (directly running compiled machine code) speed.
 
-**Important:** For this to happen, 2 things are required. [1] Different languages need to compile into WebAssembly [2] Browsers need to be ready to run WebAssembly. For _#1_, different languages need to come up with new compilers that target WebAssembly rather than their standard IR. This is already available for `C/C++`, `Rust` and even `C#`. And very soon we'll have compilers for many other langues, some of them might be ready by the time you read this. And _#2_ is not an issue, as all the modern brosers already support WebAssembly viz. `Firefox`, `Chrome`, `Edge` & `Safari`. In fact, WebAssembly is a joint effort by `W3C`, `Mozilla`, `Google`, `Microsoft` & `Apple` (and of course community members). So, all the major browsers should always be up to date with latest WebAssembly standards.
-{: .notice--info}
+> **Important:** For this to happen, 2 things are required. [1] Different languages need to compile into WebAssembly [2] Browsers need to be ready to run WebAssembly. For _#1_, different languages need to come up with new compilers that target WebAssembly rather than their standard IR. This is already available for `C/C++`, `Rust` and even `C#`. And very soon we'll have compilers for many other langues, some of them might be ready by the time you read this. And _#2_ is not an issue, as all the modern brosers already support WebAssembly viz. `Firefox`, `Chrome`, `Edge` & `Safari`. In fact, WebAssembly is a joint effort by `W3C`, `Mozilla`, `Google`, `Microsoft` & `Apple` (and of course community members). So, all the major browsers should always be up to date with latest WebAssembly standards.
+{: .prompt-info }
 
 ![Image](/images/posts/webassembly/wasm-browsers.png)
 
@@ -95,7 +94,7 @@ Now that we know what is WebAssembly and what problem it aims to solve, let's lo
     1. It provides a simple and performant way of sharing `pre-compiled` (`wasm` as IR is close to machine code) code across platforms, written in `different languages`
     2. Same `wasm` code can run in front-end as well as in the back-end, like standard server side code. So basically, code sharing between front-end & back-end. **Note** that it's already possible with `JavaScript` & `Nodejs`, but that doesn't provide speed of lower level languages like `C/C++`
 3. Different `wasm` modules, written in different languages, can interoperate easily, making it very easy to collaborate between developers from different backgrounds and _**interoperate otherwise incompatible modules**_ (this will become possible with implementation of [interface types](https://www.youtube.com/watch?time_continue=12&v=Qn_4F3foB3Q&feature=emb_logo))
-![image-right](/images/posts/webassembly/wasm-js-2.png){: .pull-right}
+![image-right](/images/posts/webassembly/wasm-js-2.png){: .right}
 4. Works seamlessly with `JavaSCript` i.e. `wasm` & `JavaScript` can exchange data and call each other. In fact, currently `wasm` cannot be run without `JS` becuase [1] It needs `JS` to load the `wasm` module [2] `DOM` manipulation happens through `JS` only
 5. With `wasm` we can truly relize _**serverless web applications**_, that can actually run without any backing servers (it can do heavy computations, connect to database and what not!)
 6. Can also _**run outside browser**_, in a safe & fast manner. `Wasm` provides a [light-weight sandboxing](https://hacks.mozilla.org/2019/03/standardizing-wasi-a-webassembly-system-interface/) by default. More about this later
@@ -114,8 +113,8 @@ Now that we know what is WebAssembly and what problem it aims to solve, let's lo
 8. Not really debuggable for high-level language source code (should change in future with source-maps)
 9. No fully featured _**multi-threading support**_
 
-**NOTE:** As WebAssembly is just in the early stage of development, specs proposals & implementations change fast. Many of the limitations mentioned above might not apply in future. And that may happen pretty soon.
-{: .notice--success}
+> **NOTE:** As WebAssembly is just in the early stage of development, specs proposals & implementations change fast. Many of the limitations mentioned above might not apply in future. And that may happen pretty soon.
+{: .prompt-tip }
 
 ## `WASI` - run `WebAssembly` everywhere
 
@@ -143,8 +142,8 @@ Take a moment. Or two. And think about that! 🤯
 * Ok, so what about `JS developers`? Is it like all the JS developers will now have to learn a completely new language (maybe more than one?) just to keep up with web development? Well, learning a new language might be really helpful, mainly to benefit from the performance of lower level languages. But it may not be necessary. For instance, there is already a popular language **[AssemblyScript](https://github.com/AssemblyScript/assemblyscript)** that can compile `TypeScript` (a subset actually) into `WebAssembly`.
 * So, now we'll see back-end developers start doing front-end development? Not very soon probably. But it will happen definitely. With the advent of `Nodejs`, we saw front-end developers become _"full-stack"_ developers. Once wasm gets more stable (and DOM access), we may see the _**reverse trend**_ of typical back-end developers becoming _"full-stack"_ developers! But front-end development requires some specific expertise (DOM, HTML, CSS etc.) & a different programming paradigm, which only comes with time.
 
-**Disclaimer:** I'm by no means a WebAssembly expert. I'm just a developer interested in the development & future applications of WebAssembly. My whole source of knowledge was my research on wasm, to see if it could solve a specific problem that I was not able to solve with current web technologies. Though I figured out that wasm, in it's current state, cannot solve the problem, but all the amazing articles and talks (few mentioned in references below) got me really excited about WebAssembly and all the new possibilities it opens up! 😄
-{: .notice--warning}
+> **Disclaimer:** I'm by no means a WebAssembly expert. I'm just a developer interested in the development & future applications of WebAssembly. My whole source of knowledge was my research on wasm, to see if it could solve a specific problem that I was not able to solve with current web technologies. Though I figured out that wasm, in it's current state, cannot solve the problem, but all the amazing articles and talks (few mentioned in references below) got me really excited about WebAssembly and all the new possibilities it opens up! 😄
+{: .prompt-warning }
 
 ### References
 

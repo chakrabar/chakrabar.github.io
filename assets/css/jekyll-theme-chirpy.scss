@@ -1,0 +1,65 @@
+---
+---
+
+@use 'abstracts/variables' with (
+  $theme: '{{ site.theme_mode }}'
+);
+
+/* prettier-ignore */
+@use 'main
+{%- if jekyll.environment == 'production' -%}
+  .bundle
+{%- endif -%}
+';
+
+/* append your custom style below */
+
+/*
+ * Image grid support carried over from the old So Simple theme.
+ * Lets existing <figure class="half"> / <figure class="third"> blocks
+ * in older posts keep their side-by-side layout.
+ */
+figure {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  margin: 1.5rem 0;
+
+  img {
+    margin-bottom: 0.5rem;
+  }
+
+  &.half {
+    > a,
+    > img {
+      flex: 0 1 calc(50% - 0.5rem);
+      max-width: calc(50% - 0.5rem);
+    }
+  }
+
+  &.third {
+    > a,
+    > img {
+      flex: 0 1 calc(33.333% - 0.5rem);
+      max-width: calc(33.333% - 0.5rem);
+    }
+  }
+
+  a {
+    display: block;
+
+    img {
+      width: 100%;
+    }
+  }
+}
+
+@media (max-width: 576px) {
+  figure.half > a,
+  figure.half > img,
+  figure.third > a,
+  figure.third > img {
+    flex: 0 1 100%;
+    max-width: 100%;
+  }
+}

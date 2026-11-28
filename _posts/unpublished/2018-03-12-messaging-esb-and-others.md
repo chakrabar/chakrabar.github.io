@@ -9,7 +9,6 @@ comments: true
 share: true
 published: false
 ---
-
 #### What is a Messaging Queue
 
 A kind of application that work as queue (first-in-first-out storage), where multiple applications can send to and receive messages from. Message he is some form of data for applicatio to application (or data store) communication.
@@ -293,8 +292,8 @@ ConnectionFactory - constructs IConnection instances
 ConnectionParameters - ConnectionFactory configurations
 QueueingBasicConsumer - receives message from server
 
-**Note:** RabbitMQ stores and sends messages in binary format as byte array `byte[]`. How to convert the data to and from binary is up to design. If standard binary format is used like base64 encoded JSON string or ProtoBuf, it can work acorss all platforms. In AMQP general standard, "content-type" and "content-encoding" fields/headers are used to communicate this info. For .NET only use cases, the model class/POCOs can have `[Serializable]` attribute and  binary serialized can be used.
-{: .notice--info}
+> **Note:** RabbitMQ stores and sends messages in binary format as byte array `byte[]`. How to convert the data to and from binary is up to design. If standard binary format is used like base64 encoded JSON string or ProtoBuf, it can work acorss all platforms. In AMQP general standard, "content-type" and "content-encoding" fields/headers are used to communicate this info. For .NET only use cases, the model class/POCOs can have `[Serializable]` attribute and  binary serialized can be used.
+{: .prompt-info }
 
 ```cs
 //Install-Package RabbitMQ.Client

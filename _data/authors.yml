@@ -1,21 +1,6 @@
-# Authors
-
-billy_rick:
-  name: Billy Rick
-  web: http://thewhip.com
-  email: billy@rick.com
-  bio: "What do you want, jewels? I am a very extravagant man."
-  avatar: bio-photo-2.jpg
-  twitter: extravagantman
-  google:
-    plus: BillyRick
+# Guest authors (used via `author: <id>` in post front matter)
 
 pritha:
   name: Pritha Ray
-  web: https://arghya.xyz
-  email: codenfood@outllok.com
-  bio: "I travel, I eat, I live."
-  avatar: avatars/pritha_2.png
-  twitter: 
-  google:
-    plus: raypritha0708
+  url: https://arghya.xyz
+  avatar: /images/avatars/pritha_2.png

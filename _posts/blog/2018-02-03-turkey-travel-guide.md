@@ -9,9 +9,8 @@ share: true
 comments: true
 author: pritha
 image:
-  feature: blog/turkey/istanbul/gbazar_min.jpg
+  path: /images/blog/turkey/istanbul/gbazar_min.jpg
 ---
-
 #### For those who want to visit Turkey for a wonderful trip
 
 Turkey is a unique province, a perfect amalgamation of Asia and Europe. Unlike what some people think, Turkey is a very safe province. With its rich culture and heritage, it should be on your bucket list of places to see.
@@ -61,8 +60,8 @@ Some of the best intercity bus operators are as below:
 * [Pammukhale turizm](https://www.pamukkale.com.tr/)
 * [Metro turizm](https://www.metroturizm.com.tr/)
 
-**Note:** Though all these companies have websites, buying ticket online can be pretty difficult to impossible for foreign travellers. First, they are all written in Turkish. While Google translator helps, that doesn't work 100%. Secondly, many of them will ask for Turkish social security number while booking the ticket, which obviously travellers (foreigners) will not have.
-{: .notice--warning}
+> **Note:** Though all these companies have websites, buying ticket online can be pretty difficult to impossible for foreign travellers. First, they are all written in Turkish. While Google translator helps, that doesn't work 100%. Secondly, many of them will ask for Turkish social security number while booking the ticket, which obviously travellers (foreigners) will not have.
+{: .prompt-warning }
 
 You can buy the bus tickets from the tour operator’s office. Every city in turkey has a main otogar (Bus stop) where you will find the counters for all travel operators and there are some smaller otogar where you may/ may not find all/any counters at all. I would suggest buying tickets just before travel as tickets are generally available however for odd routes/ for travelling in peak seasons, I would recommend buying tickets a day in advance depending upon the rush. On our first day after reaching the Istanbul airport, we took an overnight bus so we went to the main otogar by taking a metro from the airport to the otogar. There we found the offices for all tour operators available and we booked the bus tickets immediately for that night’s travel to Goreme (Cappadocia).
 

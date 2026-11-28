@@ -9,7 +9,6 @@ comments: true
 share: true
 published: false
 ---
-
 ## Basic concepts of functional programming
 
 Here we'll look at some very basics of Functional Programming. We'll not try to go into the theories or mathematics behind them, just the basic ideas which might be used outside pure fnctiona languages as well.

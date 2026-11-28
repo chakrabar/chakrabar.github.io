@@ -6,14 +6,12 @@ date: 2018-05-07
 tags: [tech, database, neo4j, graph, graphdatabase, cypher, query]
 categories: articles
 image:
-  feature: posts/neo4j/graph_1.jpg
-  credit: neo4j
-  creditlink: https://neo4j.com/blog/other-graph-database-technologies/
+  path: /images/posts/neo4j/graph_1.jpg
+  alt: "Image credit: neo4j"
 comments: true
 share: true
 published: true
 ---
-
 This article talks about Cypher query language for Neo4j graph database. Before going into the details of Cypher, read the **[introduction to graph database](/articles/neo4j-graph-database-1/)** first.
 
 #### What is a "Cypher"?
@@ -46,8 +44,8 @@ The Cypher keywords (like `MATCH`, `RETURN`) are not case-sensitive, but it's ge
 
 **Path**. A whole relationship sequence, including the nodes and relationships, is called a path. The `path` in above query is just a variable name for the path expressions _(p:Person) -[r:ACTED_IN]-> (m:Movie)_ though.
 
-**Note:** The colon(:) in node & relationship is optional but important. It can be omitted if node label or relationship type is not specified. If they are required for the pattern, it MUST include the colon. Otherwise the text will be considered as a variable name.
-{: .notice--warning}
+> **Note:** The colon(:) in node & relationship is optional but important. It can be omitted if node label or relationship type is not specified. If they are required for the pattern, it MUST include the colon. Otherwise the text will be considered as a variable name.
+{: .prompt-warning }
 
 #### Data creation
 
@@ -87,8 +85,8 @@ RETURN c
 
 Run `call db.schema()` to see a high level schema or relationship between all nodes & relationships.
 
-**Note:** When any data is inserted into the database, neo4j creates an internal `<id>` property which has incremental integer value, starting at 0. It is unique across all nodes and cannot be customized. For querying, the value can be fetched with `id(n)` function.
-{: .notice--info}
+> **Note:** When any data is inserted into the database, neo4j creates an internal `<id>` property which has incremental integer value, starting at 0. It is unique across all nodes and cannot be customized. For querying, the value can be fetched with `id(n)` function.
+{: .prompt-info }
 
 #### Querying data
 
@@ -206,8 +204,8 @@ MATCH (p:Person{name:'Al Pacino'})-[*1..3]-(x) RETURN x, p
 
 Neo4j does not have specific schema. But it allows some schema based constructs like `Index` and `Constraints`. They are conceptually the same as in other database systems. Index creates an ordered dictionary with specified property as key so that it's easier for lookup. `Unique constraints` make sure there is no duplicate value for the given property within the same label.
 
-**Note:** Unique constraint also creates an index implicitly. Unique key does not make the property to always have a value. For that `existence constraint` or `node key` can be used.
-{: .notice--info}
+> **Note:** Unique constraint also creates an index implicitly. Unique key does not make the property to always have a value. For that `existence constraint` or `node key` can be used.
+{: .prompt-info }
 
 ```fsharp
 //create an index - does NOT make the property required/unique
@@ -289,8 +287,8 @@ RETURN n.name, labels(n)
 
 Since `NULL` is not a allowed value for a property, setting null to a property removes it from the node. But it's always better to use `REMOVE` to remove a property as it is more intuitive and makes it clear that the property is not removed by mistake.
 
-**Note:** In the next article we'll look at some **[practical routing problems in graph](/articles/neo4j-shortest-distance/)** and how to solve them with Neo4j database.
-{: .notice--info}
+> **Note:** In the next article we'll look at some **[practical routing problems in graph](/articles/neo4j-shortest-distance/)** and how to solve them with Neo4j database.
+{: .prompt-info }
 
 #### References
 

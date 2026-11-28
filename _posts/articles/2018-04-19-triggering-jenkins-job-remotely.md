@@ -6,12 +6,11 @@ date: 2018-04-19
 tags: [jenkins, ci, cd, cicd, automation, api, build]
 categories: articles
 image:
-  feature: posts/misc/jenkins-2.png
+  path: /images/posts/misc/jenkins-2.png
 comments: true
 share: true
-modified: 2018-08-19T13:10:00+05:30
+last_modified_at: 2018-08-19T13:10:00+05:30
 ---
-
 [Jenkins](https://jenkins.io/) is one of the oldest & most popular CI (Continuous Integration) servers, and many teams still configure and run their daily and ad-hoc build jobs with Jenkins.
 
 The build workflows, or simply jobs, are set of runnable commands that generally executes a complete CI-build. To run the jobs, one can login to the Jenkins web interface, and click on _"build"_ button to execute a specific job.
@@ -58,8 +57,8 @@ $ curl -d "token=job-token&anotherparam=value" -i -X POST http://username:myJobT
 $ curl -d "param=value" -i -X POST http://username:myApiKey@myjenkins:8080/job/my-job/buildWithParameters
 ```
 
-**Note:** Once you have triggered a build remotely in Jenkins, you'd probably want to know the ID of the build that was triggered. Unfortunately, that is not very straight-forward, and flaky. Jenkins returns a 'Location' header with a queue-ID. Then you [have to poll](https://stackoverflow.com/questions/24507262/retrieve-id-of-remotely-triggered-jenkins-job) the API with the queue-ID to see generated job-ID (RunID). Now, that doesn't work in all scenarios, as vaguely discussed [here](https://issues.jenkins-ci.org/browse/JENKINS-30317) and [here](https://issues.jenkins-ci.org/browse/JENKINS-31039).
-{: .notice--warning}
+> **Note:** Once you have triggered a build remotely in Jenkins, you'd probably want to know the ID of the build that was triggered. Unfortunately, that is not very straight-forward, and flaky. Jenkins returns a 'Location' header with a queue-ID. Then you [have to poll](https://stackoverflow.com/questions/24507262/retrieve-id-of-remotely-triggered-jenkins-job) the API with the queue-ID to see generated job-ID (RunID). Now, that doesn't work in all scenarios, as vaguely discussed [here](https://issues.jenkins-ci.org/browse/JENKINS-30317) and [here](https://issues.jenkins-ci.org/browse/JENKINS-31039).
+{: .prompt-warning }
 
 #### Triggering Jenkins job from NAnt build script
 

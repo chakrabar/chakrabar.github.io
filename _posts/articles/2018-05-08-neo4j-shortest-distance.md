@@ -6,13 +6,12 @@ date: 2018-05-08
 tags: [database, neo4j, graph, algorithm, routing, graphdatabase, cypher]
 categories: articles
 image:
-  feature: posts/neo4j/graph_header.jpg
+  path: /images/posts/neo4j/graph_header.jpg
 comments: true
 share: true
 published: true
-modified: 2018-06-02T22:30:00+05:30
+last_modified_at: 2018-06-02T22:30:00+05:30
 ---
-
 This article is a continuation of the Neo4j database series. If you are coming here directly and not familiar with **`Neo4j`** database & **`Cypher`** query language, read these articles first.
 
 * **[Introduction to graph database with Neo4j](/articles/neo4j-graph-database-1/)**
@@ -97,17 +96,17 @@ RETURN REDUCE (cities = head(nodes(path)).name, n IN tail(nodes(path)) | cities 
   dist + ' km' AS Distance
 ```
 
-It produces the following results:
-<br />**Route:** Amritsar->Lucknow->Kolkata->Bhubaneswar->Hyderabad
-<br />**Roads:** NH-1 > NH-4 > NH-9 > NH-10
-<br />**Distance:** 560 km
-{: .notice--success}
+> It produces the following results:
+> <br />**Route:** Amritsar->Lucknow->Kolkata->Bhubaneswar->Hyderabad
+> <br />**Roads:** NH-1 > NH-4 > NH-9 > NH-10
+> <br />**Distance:** 560 km
+{: .prompt-tip }
 
-**Note:** Understand that this query works fine even with unlimited number of hops (see `-[road:LINK*]-`) because the size of the graph is very small. When there are millions of nodes in the graph, this query will not be practical, and we might have to restrict the paths within a range of hops like `-[road:LINK*1..n]-` with a reasonable value of `n` or look for other alternatives.
-{: .notice--warning}
+> **Note:** Understand that this query works fine even with unlimited number of hops (see `-[road:LINK*]-`) because the size of the graph is very small. When there are millions of nodes in the graph, this query will not be practical, and we might have to restrict the paths within a range of hops like `-[road:LINK*1..n]-` with a reasonable value of `n` or look for other alternatives.
+{: .prompt-warning }
 
-**Note:** Here we have considered all the roads are two-way i.e. if there is a road from Delhi to Bhubaneswar, there is also a return way from Bhubaneswar to Delhi. If that is not true, and roads are one-way as shown in the graph diagram, we just need to make the MATCH pattern have a directed relationship to solve it. Now, when we make the MATCH pattern directed `()-[:LINK]->()`, we get most common variant of [Dijkstra's algorithm](https://en.wikipedia.org/wiki/Dijkstra%27s_algorithm) solved.
-{: .notice--info}
+> **Note:** Here we have considered all the roads are two-way i.e. if there is a road from Delhi to Bhubaneswar, there is also a return way from Bhubaneswar to Delhi. If that is not true, and roads are one-way as shown in the graph diagram, we just need to make the MATCH pattern have a directed relationship to solve it. Now, when we make the MATCH pattern directed `()-[:LINK]->()`, we get most common variant of [Dijkstra's algorithm](https://en.wikipedia.org/wiki/Dijkstra%27s_algorithm) solved.
+{: .prompt-info }
 
 #### With road blocks
 
@@ -134,11 +133,11 @@ RETURN REDUCE (cities = head(nodes(path)).name, n IN tail(nodes(path)) | cities 
   dist + ' km' AS Distance
 ```
 
-It produces the following results:
-<br />**Route:** Amritsar->Surat->Delhi->Bhubaneswar->Hyderabad
-<br />**Roads:** NH-2 > NH-6 > NH-8 > NH-10
-<br />**Distance:** 600 km
-{: .notice--success}
+> It produces the following results:
+> <br />**Route:** Amritsar->Surat->Delhi->Bhubaneswar->Hyderabad
+> <br />**Roads:** NH-2 > NH-6 > NH-8 > NH-10
+> <br />**Distance:** 600 km
+{: .prompt-tip }
 
 #### With traffic
 
@@ -178,5 +177,5 @@ RETURN REDUCE (cities = head(nodes(path)).name, n IN tail(nodes(path)) | cities 
 
 This concludes this post and we have seen some variations of practical shortest path problems, form minimum hops to shortest path by distnace, and then avoiding road blocks and traffic. Though these are over-simplified examples, and may not be applicable to solve real life problems within practical limits, they should give some idea on how to use Neo4j database and Cypher queries to solve problems in different graph-related problems.
 
-**Note:** I'll publish another post in the Neo4j series and discuss about some common considerations for production deployment of Neo4j. Do come back later for the next post.
-{: .notice--info}
+> **Note:** I'll publish another post in the Neo4j series and discuss about some common considerations for production deployment of Neo4j. Do come back later for the next post.
+{: .prompt-info }

@@ -7,9 +7,8 @@ tags: [tech, tips, dotnet, csharp, code]
 categories: articles
 share: true
 comments: true
-modified: 2017-11-18T22:30:53+05:30
+last_modified_at: 2017-11-18T22:30:53+05:30
 ---
-
 # A brief comparison of available serialization techniques 
 
 ## Experience and data from practical use in enterprise applications

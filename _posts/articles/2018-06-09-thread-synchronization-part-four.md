@@ -6,14 +6,12 @@ date: 2018-06-09
 tags: [thread, synchronization, multithreading, deadlock, interlocked, concurrent]
 categories: articles
 image:
-  feature: posts/threads/pxhere.jpg
-  credit: pxhere
-  creditlink: https://pxhere.com/en/photo/1032879
+  path: /images/posts/threads/pxhere.jpg
+  alt: "Image credit: pxhere"
 comments: true
 share: true
 published: true
 ---
-
 In this post, we'll look at some non-blocking constructs provided by the .NET framework for safer access of data in multithreading environments. We'll also look at some potential issues in multithreading and the thread-safe concurrent collections. This is the last post in the multithreading series, following **[Multithreading with signals &#124; Thread synchronization Part III](/articles/thread-synchronization-part-three/)**.
 
 ## Non-blocking constructs
@@ -36,8 +34,8 @@ if (_jobCompleted)
 }
 ```
 
-**Note:** The use of `MemoryBarrier` may lead to complicated, hard to debug pitfalls. Same can happen with `volatile`, `VolatileRead` and `VolatileWrite` explained below. Read it from Albahari's [book](http://www.albahari.com/threading/part4.aspx#_Memory_Barriers_and_Volatility) for detailed explanation and examples. Simply putting a **`lock()`** around those field access is generally much more safe and error free, at a potential cost of a very minor performance loss (in order of 10s of nano seconds).
-{: .notice--danger}
+> **Note:** The use of `MemoryBarrier` may lead to complicated, hard to debug pitfalls. Same can happen with `volatile`, `VolatileRead` and `VolatileWrite` explained below. Read it from Albahari's [book](http://www.albahari.com/threading/part4.aspx#_Memory_Barriers_and_Volatility) for detailed explanation and examples. Simply putting a **`lock()`** around those field access is generally much more safe and error free, at a potential cost of a very minor performance loss (in order of 10s of nano seconds).
+{: .prompt-danger }
 
 The `volatile` declaration on a field, and the `volatileRead` & `VolatileWrite` static methods on `Thread` class basically tries to ensure that all threads get latest values available, when multiple threads (and OS, hardware etc.) are accessing them simultaneously.
 
@@ -79,8 +77,8 @@ int sum = Interlocked.Add(ref a, b);
 
 Typical scenario where `Interlocked` would be helpful is, when a method in a class modifies a `static` variable (e.g. a class-level private field, NOT a variable local to the method), and the method may run on multiple threads concurrently!
 
-**Note:** A simple read or write on a field of 32 bits or less is always atomic. Operations on 64-bit fields are guaranteed to be atomic only in a 64-bit runtime environment, and statements that combine more than one read/write operation are never atomic. For example, writing to a `long` is not atomic on 32 bit machine, and `i++` where `i` is `Int32` is still not atomic. - from [Albahari](http://www.albahari.com/threading/part4.aspx)
-{: .notice--info}
+> **Note:** A simple read or write on a field of 32 bits or less is always atomic. Operations on 64-bit fields are guaranteed to be atomic only in a 64-bit runtime environment, and statements that combine more than one read/write operation are never atomic. For example, writing to a `long` is not atomic on 32 bit machine, and `i++` where `i` is `Int32` is still not atomic. - from [Albahari](http://www.albahari.com/threading/part4.aspx)
+{: .prompt-info }
 
 ## Some common issues with multi-threading
 

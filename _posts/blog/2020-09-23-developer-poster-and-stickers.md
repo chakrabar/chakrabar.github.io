@@ -7,17 +7,16 @@ tags: [blog, art, drawing, design, sticker, poster, coaster, developer, tech, qu
 categories: blog
 share: true
 comments: true
-modified: 2020-09-25T22:10:00+05:30
+last_modified_at: 2020-09-25T22:10:00+05:30
 image:
-  feature: blog/dev-stickers/dev-poster-sticker-banner-2.jpg
+  path: /images/blog/dev-stickers/dev-poster-sticker-banner-2.jpg
 ---
-
 ## A collection of developer / tech related designs
 
 Here I'm sharing some basic poster / sticker designs which were not published before. These are mostly related to developer community, technology or programming swag. Most of them are very generic designs & could be printed as posters, t-shirts etc. Because of form factors, I think most of them are more appropriate for laptop stickers or coasters.
 
-**Note:** There are some icons and logos used in some of the designs, they belong to their respective owners or communities. Also there are some quotes used, which are very common among software engineers and related communities, so do not belong to any particular person or entity.
-{: .notice--info}
+> **Note:** There are some icons and logos used in some of the designs, they belong to their respective owners or communities. Also there are some quotes used, which are very common among software engineers and related communities, so do not belong to any particular person or entity.
+{: .prompt-info }
 
 ### Basic coding sticker 👩🏽‍💻👨🏼‍💻
 
@@ -149,5 +148,5 @@ Few for the RPA (`Robotic Process Automation`) & **UiPath** community ❤
 2. Microsoft Paint 😬
 3. Google's Snapseed
 
-**IMPORTANT NOTICE:** All these poster / sticker designs are created by me, and belong to me. If you intend to use them in any context / capacity, please get in touch with me for watermark free high quality copies.
-{: .notice--warning}
+> **IMPORTANT NOTICE:** All these poster / sticker designs are created by me, and belong to me. If you intend to use them in any context / capacity, please get in touch with me for watermark free high quality copies.
+{: .prompt-warning }

@@ -9,7 +9,6 @@ comments: true
 share: true
 published: false
 ---
-
 ## General Web Security
 
 The very basic of web security is to protect the communication between the client and the server, so that no one else can read or manipulate the information exchange.
@@ -76,8 +75,8 @@ It generally works on Cookie-based authentication. On first authentication, a co
 
 The cookie contains the identity and related claims in encrypted format. Browser saves that and sends that with each request to the domain.
 
-**Note:** Understand that is is pretty different from _traditional cookie based authentication_. There, the server maintains all user related state information (like user details and permissions etc.) in server-side session. The session-ID is put in the cookie. Every time the client sends a request, it sends the cookie. On the server side, the user details are retrieved from session with the session-ID from the cookie. When user logs out, server removes the session info and the cookie in invalidated on client as well.
-{: .notice--info}
+> **Note:** Understand that is is pretty different from _traditional cookie based authentication_. There, the server maintains all user related state information (like user details and permissions etc.) in server-side session. The session-ID is put in the cookie. Every time the client sends a request, it sends the cookie. On the server side, the user details are retrieved from session with the session-ID from the cookie. When user logs out, server removes the session info and the cookie in invalidated on client as well.
+{: .prompt-info }
 
 On server side, it validates the cookie, and based on that it verifies the user and claim based permissions. The cookie middleware in ASP.NET Core, parses the cookie and adds all claims principle to the HttpContext.
 

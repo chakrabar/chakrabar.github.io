@@ -9,7 +9,6 @@ comments: true
 share: true
 published: false
 ---
-
 # Cloud computing concepts
 
 From [Planning a Microsoft Cloud Solution (2016)](https://www.linkedin.com/learning/planning-a-microsoft-cloud-solution-2016)
@@ -77,8 +76,8 @@ Durable. Backed up daily or weekly. Can keep backup for up to 10 (99?) years. Un
 
 Stores files & folders from disk. Also backups up memory by writing them to disk before backup. Restore is as simple as selecting a restore point and restore.
 
-**Note**: One thing to note here is, Azure VMs are durable by default, they have 6 copies each. But they are only to make the Azure system stable in case something goes wrong within Azure infrastructure. These backups are NOT available for recovery if something goes wrong from user like accidental delete or failed patch.
-{: .notice--info}
+> **Note**: One thing to note here is, Azure VMs are durable by default, they have 6 copies each. But they are only to make the Azure system stable in case something goes wrong within Azure infrastructure. These backups are NOT available for recovery if something goes wrong from user like accidental delete or failed patch.
+{: .prompt-info }
 
 To do it
 
@@ -94,8 +93,8 @@ To do it
 * Select files or drives to be backed up, select frequency (weekly to max 3 times a day) & retention of backup
 * IF your files are tooooo big, you can do offline backup as well. That is save all in a physical disk, and send it to Microsoft for backup :D
 
-**Note**: You can also backup your whole VM from the initial option 'Azure'. Azure can backup VMs only from the same region as the backup region.
-{: .notice--info}
+> **Note**: You can also backup your whole VM from the initial option 'Azure'. Azure can backup VMs only from the same region as the backup region.
+{: .prompt-info }
 
 ##### Azure Site Recovery (ASR)
 
@@ -147,8 +146,8 @@ What it is? Someone else (a cloud provider) takes care of the server and platfor
 * Automatic access to stuffs like - compute resources, storages, language runtime
 * Pay only for active usage, no cost for idle time
 
-*Wait, **is serverless computing basically a different name for PaaS computing?*** Well, not exactly. The concepts of serverless-computing builds on top of PaaS. It can be though of as <u>more fine grained and automated PaaS</u>. In PaaS type of architecture, we build full-scale applications that runs on cloud platforms (like Azure or AWS), and can also be configured to scale automatically based on schedule or traffic. On the other hand, in a serverless-computing architecture, the pieces of systems (like small APIs or just callable functions) are more light-weight and scale fully on demand without any configuration. They react to requests/events. When something happens, they start up in milliseconds, and can shut down if nothing else to do. So, ideally, they are <u>not always-on, and fast and fully dynamic in start, stop and scaling</u>. These features and infrastructures are provided & managed by cloud providers like *AWS Lambda, Azure Functions* etc.
-{: .notice--info}
+> *Wait, **is serverless computing basically a different name for PaaS computing?*** Well, not exactly. The concepts of serverless-computing builds on top of PaaS. It can be though of as <u>more fine grained and automated PaaS</u>. In PaaS type of architecture, we build full-scale applications that runs on cloud platforms (like Azure or AWS), and can also be configured to scale automatically based on schedule or traffic. On the other hand, in a serverless-computing architecture, the pieces of systems (like small APIs or just callable functions) are more light-weight and scale fully on demand without any configuration. They react to requests/events. When something happens, they start up in milliseconds, and can shut down if nothing else to do. So, ideally, they are <u>not always-on, and fast and fully dynamic in start, stop and scaling</u>. These features and infrastructures are provided & managed by cloud providers like *AWS Lambda, Azure Functions* etc.
+{: .prompt-info }
 
 #### Types of serverless computing
 

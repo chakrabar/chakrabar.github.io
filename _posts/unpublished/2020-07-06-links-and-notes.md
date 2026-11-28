@@ -9,7 +9,6 @@ comments: true
 share: true
 published: false
 ---
-
 ### Infrastructure as Code (IAC)
 
 * [Ansible & Hashicorp Terraform](https://www.youtube.com/watch?time_continue=2&v=-gKTeT3BgHE&feature=emb_title)

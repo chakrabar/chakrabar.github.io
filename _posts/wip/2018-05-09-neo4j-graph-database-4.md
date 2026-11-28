@@ -6,16 +6,14 @@ date: 2018-05-09
 tags: [tech, database, neo4j, graph, graphdatabase, cypher, query]
 categories: articles
 image:
-  feature: posts/neo4j/graph_1.jpg
-  credit: neo4j
-  creditlink: https://neo4j.com/blog/other-graph-database-technologies/
+  path: /images/posts/neo4j/graph_1.jpg
+  alt: "Image credit: neo4j"
 comments: true
 share: true
 published: false
 ---
-
-**Note:** This article is currently incomplete & in-progress. It'll be updated soon.
-{: .notice--danger}
+> **Note:** This article is currently incomplete & in-progress. It'll be updated soon.
+{: .prompt-danger }
 
 #### Importing RDBMS data
 
@@ -102,7 +100,7 @@ WITH DISTINCT 1 AS ResetCardinality
 
 As an alternative to `Cypher`, there is **`Gremlin`** (Apache TinkerPop project) which is a general purpose query language for graph databases. It's actually a path-oriented data-flow DSL which can express graph traversal & mutation operations.
 
-![image-right](/images/posts/neo4j/gremlins.png){: .pull-right}
+![image-right](/images/posts/neo4j/gremlins.png){: .right}
 Cypher is a descriptive query language, Cypher queries describe what data to fetch rather than how to get them. As the actual traversal logic is not described, the Cypher engine tries to provide most optimized traversal that it can. This might get limited and degrade in performance in some scenarios where there is a need to traverse huge graphs. On the other hand Gremlin provides more low-level access to the graph APIs, and one can device specific traversal algorithms with Gremlin, which is not possible with Cypher. Some references for Gremlin below.
 
 * [Apache TinkerPop documentation](http://tinkerpop.apache.org/docs/current/reference/)
