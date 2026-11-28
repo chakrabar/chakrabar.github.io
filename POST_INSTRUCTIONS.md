@@ -19,12 +19,15 @@ The date in the filename is required; the slug becomes the URL (permalinks are f
 
 ## 3. Front matter
 
+Start as a **draft** (`published: false`). It can live under `_posts/articles/` or `_posts/blog/` — Jekyll skips it until you flip the flag.
+
 ```markdown
 ---
 title: "My post title"
 date: 2026-11-29
 categories: articles
 tags: [dotnet, csharp]
+published: false             # draft — omit or set true when ready to go live
 image:                        # optional header image
   path: /images/posts/misc/cover.jpg
   alt: "caption text"
@@ -34,9 +37,9 @@ Content here.
 ```
 
 - `layout`, `comments`, `toc` are auto-applied — don't write them.
-- Draft? Add `published: false` (stays out of the build; see `_posts/unpublished`, `_posts/wip`).
 - Guest author? Add `author: <id>` from `_data/authors.yml`.
 - Updated an old post? Set `last_modified_at: YYYY-MM-DDTHH:MM:SS+05:30` — it shows as "Updated".
+- Older unfinished notes also sit in `_posts/unpublished/` and `_posts/wip/` (same `published: false`).
 
 ## 4. Writing quick reference
 
@@ -60,12 +63,15 @@ export PATH="/opt/homebrew/opt/ruby@3.3/bin:$PATH"   # once per shell
 bundle exec jekyll serve                              # → http://127.0.0.1:4000
 ```
 
-## 6. Publish
+## 6. Go live
+
+1. Set `published: true` (or delete the `published:` line) in the post front matter.
+2. Push:
 
 **You (repo owner):** direct push to `master` is fine.
 
 ```bash
-git add -A && git commit -m "new post: my post title" && git push
+git add -A && git commit -m "publish: my post title" && git push
 ```
 
 Live in ~2 minutes. Watch the **Actions** tab if curious.
@@ -74,9 +80,11 @@ Live in ~2 minutes. Watch the **Actions** tab if curious.
 
 ```bash
 git checkout -b post/my-post-title
-git add -A && git commit -m "new post: my post title"
+git add -A && git commit -m "publish: my post title"
 git push -u origin post/my-post-title
 gh pr create --fill --base master
 ```
 
 Merge on GitHub (no approvals needed). Same ~2 minute deploy after merge.
+
+> You can push drafts anytime with `published: false` — they won't appear on the site.

@@ -67,7 +67,7 @@ Things that bite, learned the hard way:
 - **Post header image** front matter: `image: { path: /images/..., alt: "..." }` — `alt` doubles as the caption.
 - **Image grids**: `<figure class="half">` (2-up) or `<figure class="third">` (3-up) around `<img>` tags, with `<figcaption>` below. Do NOT wrap the `<img>` in your own `<a>` — Chirpy's lightbox handles click-to-zoom and manual anchors leave ghost elements that break the grid.
 - **Guest authors**: add to `_data/authors.yml` (`name`, optional `avatar`, optional `url`), then `author: <id>` in the post front matter. Avatar shows as a round thumbnail next to "Written by".
-- **Drafts**: keep `published: false` in front matter (see `_posts/unpublished`, `_posts/wip`).
+- **Drafts**: new posts default to `published: false` (see [POST_INSTRUCTIONS.md](POST_INSTRUCTIONS.md); older notes also in `_posts/unpublished`, `_posts/wip`).
 - **URLs are frozen**: posts use `permalink: /:categories/:title/` in `_config.yml` — every post URL since 2017 keeps working. Don't change it.
 
 ## Customizations over stock Chirpy
