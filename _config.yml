@@ -145,6 +145,7 @@ exclude:
   - docs
   - tools
   - README.md
+  - POST_INSTRUCTIONS.md
   - LICENSE
   - purgecss.js
   - "*.config.js"
