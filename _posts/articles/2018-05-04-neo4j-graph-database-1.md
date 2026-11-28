@@ -6,15 +6,13 @@ date: 2018-05-04
 tags: [database, neo4j, graph, graphdatabase, nosql, data]
 categories: articles
 image:
-  feature: posts/neo4j/graph_2.jpg
-  credit: Medium
-  creditlink: https://medium.com/@JonRamer/day-84-graph-data-structures-es6-magic-3cb77ac632ba
+  path: /images/posts/neo4j/graph_2.jpg
+  alt: "Image credit: Medium"
 comments: true
 share: true
 published: true
-modified: 2018-09-14T19:38:00+05:30
+last_modified_at: 2018-09-14T19:38:00+05:30
 ---
-
 #### What is a "Graph"?
 
 > In mathematics, and more specifically in graph theory, a graph is a structure amounting to a set of objects in which some pairs of the objects are in some sense "related". - [Wikipedia](https://en.wikipedia.org/wiki/Graph_(discrete_mathematics))
@@ -125,8 +123,8 @@ It works really well when we have queries like (e.g. around an e-commerce system
 
 Other type of databases also provide great value in specific use-cases, like <u>key-value</u> databases (like `Redis`, `Memcached`) for caching, <u>text-search</u> databases (like `Elasticsearch`, `Solr`) when we want to search text data with arbitrary keywords or phrases etc. [This](https://neo4j.com/blog/aggregate-stores-tour/) article also provides quick comparative study.
 
-**Note:** In the next section, we'll see **[how to work with graph data in Neo4j with Cypher](/articles/neo4j-graph-database-2/)**. We'll use Cypher query language to fetch & update data, build index and much more.
-{: .notice--info}
+> **Note:** In the next section, we'll see **[how to work with graph data in Neo4j with Cypher](/articles/neo4j-graph-database-2/)**. We'll use Cypher query language to fetch & update data, build index and much more.
+{: .prompt-info }
 
 #### References
 

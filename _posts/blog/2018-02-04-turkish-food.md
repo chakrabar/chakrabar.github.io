@@ -9,9 +9,8 @@ share: true
 comments: true
 author: pritha
 image:
-  feature: blog/turkey/food/food_cover_min.jpg
+  path: /images/blog/turkey/food/food_cover_min.jpg
 ---
-
 #### Food in turkey
 
 When we visit a country, its not just about the places to see, its also about the way they live, the food they eat, the mode of life there that inspires us, that makes for an enriching experience. There's no point eating your staple food in a different country rather we should try to eat like a local. There are many countries where people are scared to eat like a local because the food tastes are not typically suitable for most visitors. However turkey provides you with some of the best varieties of food that you can find in a single country. They have a wide fusion range of food that will show Asian and European influences in their food style. Turkish cuisine is all about mild flavours and richness in taste of the ingredients used. Some of the yummy eats that you should not miss while in turkey are

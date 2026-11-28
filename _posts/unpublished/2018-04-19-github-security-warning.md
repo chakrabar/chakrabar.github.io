@@ -7,7 +7,6 @@ tags: [tech, apps, desktop, electron, html, css, javascript]
 categories: articles
 published: false
 ---
-
 # A dependency defined in ./Gemfile.lock has known security vulnerabilities and should be updated.
 
 Notice

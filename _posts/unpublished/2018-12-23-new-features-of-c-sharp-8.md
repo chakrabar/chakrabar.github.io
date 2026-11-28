@@ -9,7 +9,6 @@ comments: true
 share: true
 published: false
 ---
-
 #### Nullable references
 
 Weren't they nullable by nature?

@@ -1,0 +1,107 @@
+---
+---
+
+@use 'abstracts/variables' with (
+  $theme: '{{ site.theme_mode }}'
+);
+
+/* prettier-ignore */
+@use 'main
+{%- if jekyll.environment == 'production' -%}
+  .bundle
+{%- endif -%}
+';
+
+/* append your custom style below */
+
+/*
+ * Image grid support carried over from the old So Simple theme.
+ * Lets existing <figure class="half"> / <figure class="third"> blocks
+ * in older posts keep their side-by-side layout.
+ */
+figure {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  margin: 1.5rem 0;
+
+  img {
+    margin-bottom: 0.5rem;
+  }
+
+  &.half {
+    > a,
+    > img {
+      flex: 0 1 calc(50% - 0.5rem);
+      max-width: calc(50% - 0.5rem);
+    }
+  }
+
+  &.third {
+    > a,
+    > img {
+      flex: 0 1 calc(33.333% - 0.5rem);
+      max-width: calc(33.333% - 0.5rem);
+    }
+  }
+
+  a {
+    display: block;
+
+    img {
+      width: 100%;
+    }
+  }
+
+  /* captions span the full width under the grid */
+  figcaption {
+    flex: 0 1 100%;
+    max-width: 100%;
+  }
+
+  /*
+   * Chirpy's image lightbox moves <img> out of the old <a> wrappers
+   * into its own popup anchor, leaving empty <a>s behind.
+   * Hide those so they don't take up grid slots.
+   */
+  > a:not(.popup):not(:has(img)) {
+    display: none;
+  }
+}
+
+@media (max-width: 576px) {
+  figure.half > a,
+  figure.half > img,
+  figure.third > a,
+  figure.third > img {
+    flex: 0 1 100%;
+    max-width: 100%;
+  }
+}
+
+/* small round author thumbnail next to "Written by" on posts */
+.post-author-avatar {
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  object-fit: cover;
+  vertical-align: middle;
+  margin-right: 0.25rem;
+  margin-top: 0;
+}
+
+/*
+ * Categories tab tweaks:
+ * - hide the decorative chevron on leaf categories (it does nothing)
+ * - keep the collapse chevron clickable above the row-wide stretched link
+ */
+.card.categories {
+  .category-trigger.disabled {
+    display: none;
+  }
+
+  .category-trigger:not(.disabled) {
+    position: relative;
+    z-index: 2;
+  }
+}

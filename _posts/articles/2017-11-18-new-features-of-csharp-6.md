@@ -7,9 +7,8 @@ tags: [tech, tips, dotnet, csharp, code]
 categories: articles
 share: true
 comments: true
-modified: 2018-01-19T08:11:53+05:30
+last_modified_at: 2018-01-19T08:11:53+05:30
 ---
-
 # A quick glance at the new capabilities of C# 6 
 
 ***This is a code demo, not elaborate theories.***

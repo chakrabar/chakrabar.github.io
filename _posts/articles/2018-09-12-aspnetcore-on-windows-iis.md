@@ -8,17 +8,16 @@ categories: articles
 comments: true
 share: true
 published: true
-modified: 2020-04-24T20:30:00+05:30
+last_modified_at: 2020-04-24T20:30:00+05:30
 ---
-
 In this post, we'll see how to host your brand new shiny `ASP.NET Core` web application on a Windows `IIS` server, so that it can be used at production level.
 
 We'll not cover anything about .NET Core development, or about IIS as a general purpose web server on `Windows` computers. If you have already created some ASP.NET Core application and run them locally (e.g. from Visual Studio), and you have some familiarity with IIS, this post will show you how to quickly host your ASP.NET Core application on IIS. The purpose of existence of this post is, the deployment process is different from that of full .NET Framework applications. Along the way, we'll cover some basic concepts and explain few things in brief.
 
 If you are not looking for hosting your application on Windows IIS, head over to this [official documentation](https://docs.microsoft.com/en-us/aspnet/core/host-and-deploy/?view=aspnetcore-2.1&tabs=aspnetcore2x) to learn how to host it on `Linux`, `MacOS`, `Docker` or `Azure`. If you want to learn about .NET Core, check out this series on **[Working with .NET Core 2.0](/articles/dotnet-core-2.0/)**.
 
-**TL;DR** If you already know how to host a website on IIS and the deployment options for .NET Core applications (FDD & SCD), the most important step for hosting ASP.NET Core applications on IIS server is that, you'll need to install the **`ASP.NET Core IIS Module`**.
-{: .notice--success}
+> **TL;DR** If you already know how to host a website on IIS and the deployment options for .NET Core applications (FDD & SCD), the most important step for hosting ASP.NET Core applications on IIS server is that, you'll need to install the **`ASP.NET Core IIS Module`**.
+{: .prompt-tip }
 
 Just before we jump in, one might be wondering, when ASP.NET Core application already comes with its own web server [Kestrel](https://docs.microsoft.com/en-us/aspnet/core/fundamentals/servers/?view=aspnetcore-2.1&tabs=aspnetcore2x), why would anyone host it on IIS! Kestrel is very lean (and fast), and does only what is required, i.e. serve a HTTP request with a response. On the other hand, mature web servers like `IIS`, `Nginx`, `Apache` etc. have much more functionality built into them. So, it is always advised to use Kestrel behind a full web server as _reverse proxy_, for production use. That means, the web server will receive the request from internet, and forward it to Kestrel after some general preliminary work and send the response back from Kestrel.
 
@@ -52,11 +51,11 @@ Whichever way you prefer among the two above, there are 2 types of deployment
 
 If you are deploying on Windows-IIS, generally you'll have the .NET Core installed, so you can publish your applications as `FDD win-x64`, so that published binaries are not very large and also you avoid some issues with portable deployment.
 
-**Note:** In .NET Core, you specify a target platform with a `runtime ID`. A runtime ID is nothing but a combination of a specific OS and processor architecture e.g. win-x86, linux-x64 or osx-x64.
-{: .notice--info}
+> **Note:** In .NET Core, you specify a target platform with a `runtime ID`. A runtime ID is nothing but a combination of a specific OS and processor architecture e.g. win-x86, linux-x64 or osx-x64.
+{: .prompt-info }
 
-**Note:** Actual size of the published binaries will vary based on the type, size & complexity of the project. And they'll also change, probably, with future releases of .NET Core. But, just to give an idea, for one of my not-so-large ASP.NET Core MVC project with .NET Core 2.0, the sizes are - 10 MB (FDD Portable), 40 MB (FDD Win-x64) and 100 MB (SCD Win-x64).
-{: .notice--info}
+> **Note:** Actual size of the published binaries will vary based on the type, size & complexity of the project. And they'll also change, probably, with future releases of .NET Core. But, just to give an idea, for one of my not-so-large ASP.NET Core MVC project with .NET Core 2.0, the sizes are - 10 MB (FDD Portable), 40 MB (FDD Win-x64) and 100 MB (SCD Win-x64).
+{: .prompt-info }
 
 #### [2] Setup IIS web server
 

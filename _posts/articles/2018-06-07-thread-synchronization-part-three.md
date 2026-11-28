@@ -6,14 +6,12 @@ date: 2018-06-07
 tags: [thread, synchronization, multithreading, signal, waitevent, pulse]
 categories: articles
 image:
-  feature: posts/threads/ogqcorp.jpg
-  credit: ogqcorp.com
-  creditlink: http://bgh.ogqcorp.com/share/h/SmP2O
+  path: /images/posts/threads/ogqcorp.jpg
+  alt: "Image credit: ogqcorp.com"
 comments: true
 share: true
 published: true
 ---
-
 In this post, we'll see how to coordinate among many threads using signals. This is a continuation in the multithreading series, following **[Multithreading with non-exclusive locks &#124; Thread synchronization Part II](/articles/thread-synchronization-part-two/)**.
 
 ## Signals
@@ -142,8 +140,8 @@ Thread 3 leaving...
 
 The `CountdownEvent` gets to _signaled_ state when it's count reaches 0, and allows all waiting threads to proceed. It stays in _nonsignaled_ state as long as count is greater than 0. It is instantiated with an initial count e.g. `new CountdownEvent(3)`, and count can be increased and decreased with `AddCount(n)` and `Signal()` respectively.
 
-**Note:** [1] If an attempt is made to bring the count below 0, it throws exception [2] Once the count reached 0, `AddCount()` cannot be called, but `Reset()` can be called to get the count to the initial value.
-{: .notice--warning}
+> **Note:** [1] If an attempt is made to bring the count below 0, it throws exception [2] Once the count reached 0, `AddCount()` cannot be called, but `Reset()` can be called to get the count to the initial value.
+{: .prompt-warning }
 
 #### Signalling with Monitor Wait and Pulses
 
@@ -151,8 +149,8 @@ Another, more flexible and advanced way to coordinate among many threads is to s
 
 Threads can wait for a signal with `Monitor.Wait(obj)`, where the `obj` is any object used for the purpose of identification of the context. So, threads coordinating in the same context (i.e. same scope of synchronization) will use the same `object`. A thread can notify other threads with `Pulse` signal. While `Monitor.Pulse(obj)` signals just one thread from the _waiting queue_, the `Monitor.PulseAll(obj)` method signals all threads in the _waiting queue_.
 
-**Important:** The `Monitor.Wait()` is designed to be used within a `lock(obj)` statement, it throws exception if called outside a lock. Same for `Pulse()` and `PulseAll()`. And for correct synchronization, all threads in the scope must use the same `obj` for locking.
-{: .notice--success}
+> **Important:** The `Monitor.Wait()` is designed to be used within a `lock(obj)` statement, it throws exception if called outside a lock. Same for `Pulse()` and `PulseAll()`. And for correct synchronization, all threads in the scope must use the same `obj` for locking.
+{: .prompt-tip }
 
 Let's take a moment to understand what happens at **`Monitor.Wait(obj)`**. When a thread hits a `Monitor.Wait(obj)`, it releases the lock (remember, it must be within a `lock(obj)` statement), and allows other threads to get the lock. But it blocks the current thread until it gets back the lock. When this thread is signaled by another thread with `pulse` or `PulseAll` from another thread, it regains the lock the starts executing from the `Wait()` statement again.
 

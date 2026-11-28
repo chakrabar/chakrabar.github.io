@@ -9,7 +9,6 @@ share: true
 comments: true
 published: false
 ---
-
 # TODO - to write about
 
 1. Growing up as middle class India kid (the locality and people) - maybe a childhood series

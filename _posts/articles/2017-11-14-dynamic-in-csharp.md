@@ -7,9 +7,8 @@ excerpt: "A quick introduction to dynamic in C# and comparison with var and obje
 categories: articles
 share: true
 comments: true
-modified: 2018-01-19T08:11:53+05:30
+last_modified_at: 2018-01-19T08:11:53+05:30
 ---
-
 # A quick glance at the dynamic keyword 
 
 It's just a quick-and-dirty code demo, to show the basic usage of `dynamic` keyword and difference with other similar constructs. This does not cover any theories at all. If you're looking for more in-depth knowledge, go to MSDN or other good resources that can give better explanations.

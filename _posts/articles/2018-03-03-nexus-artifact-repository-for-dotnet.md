@@ -7,11 +7,10 @@ tags: [tech, artifacts, nexus, package, nuget, dotnet, repository]
 categories: articles
 comments: true
 share: true
-modified: 2018-03-14T22:16:30+05:30
+last_modified_at: 2018-03-14T22:16:30+05:30
 image:
-  feature: posts/code-spring-2.jpg
+  path: /images/posts/code-spring-2.jpg
 ---
-
 Here, we'll explore the benefits of using _Nexus artifact repository manager_ for .NET projects, and see how to do that starting from ground up. If you are not familiar with artifact repositories or need to setup Nexus server first, read the **[Nexus artifact repository manager](/articles/nexus-artifact-repository-manager/)** post.
 
 Artifact repositories have been used in many open source and commercial software projects for many years, they are not super popular within the .NET community though. But now, they are being used increasingly in many .NET projects and there are reasons for that.
@@ -52,8 +51,8 @@ The packaging of custom NuGet packages doesn't have much to do with Nexus, they 
 
 Here we'll see a quick step-by-step process of packaging libraries as NuGet. The process basically involves creating a `nuspec` file that defines the package metadata, and using NuGet tools to create the actual package in `nupkg` format.
 
-**Note:** I'm using a .NET Standard library with `dotnet cli` (.NET Core) tools for the packaging. The process will be slightly different for creating .NET Framework libraries with NuGet console or nuget.exe
-{: .notice--info}
+> **Note:** I'm using a .NET Standard library with `dotnet cli` (.NET Core) tools for the packaging. The process will be slightly different for creating .NET Framework libraries with NuGet console or nuget.exe
+{: .prompt-info }
 
 * Create a new project or use an existing project (I used one of my existing `.NET Standard 2.0` class library project `LinqExtensions`)
 * Add required minimal metadata needed for creating `nuspec` (an `xml` metadata file that describes the `NuGet` package. See below) in the `LinqExtensions.csproj` project file (inside existing `PropertyGroup` node). Alternatively a separate `nuspec` file can be created, see [below](#from-build).
@@ -101,8 +100,8 @@ First we need to get the API key. The key is unique to each user. Login to the N
 
 ![Image](/images/posts/nexus/nuget-api-key.png)
 
-**Note:** For the NuGet API key to work, first the admin needs to enable the _"NuGet API-Key Realm"_. To do that, go to Realms section in Security menu and add it to the active realms. See image below.
-{: .notice--warning}
+> **Note:** For the NuGet API key to work, first the admin needs to enable the _"NuGet API-Key Realm"_. To do that, go to Realms section in Security menu and add it to the active realms. See image below.
+{: .prompt-warning }
 
 ![Image](/images/posts/nexus/nuget-realm.png)
 
@@ -183,8 +182,8 @@ $ nuget pack MyLibrary.nuspec -properties version=1.0.0-beta
 $ nuget push MyLibrary.1.0.0-beta.nupkg a0fdd1a1-af65-3ac9-ab28-c0b1bfadc82a -source http://localhost:9876/repository/nuget-hosted/
 ```
 
-**Note:** In the `nuspec` file we kept the version as variable `$version$` so that we can put correct version number while creating the package. In the `pack` command we have provided a _semantic_ version _Major.Minor.Patch_ version with a pre-release suffix `1.0.0-beta`. In actual build, we can also use revision number from the source control/build.
-{: .notice--info}
+> **Note:** In the `nuspec` file we kept the version as variable `$version$` so that we can put correct version number while creating the package. In the `pack` command we have provided a _semantic_ version _Major.Minor.Patch_ version with a pre-release suffix `1.0.0-beta`. In actual build, we can also use revision number from the source control/build.
+{: .prompt-info }
 
 Here we saw how to setup and use Nexus artifacts server to manage NuGet dependencies for .NET projects. In the same infrastructure we can host other packages like Maven, Bower, Docker, npm etc. for the different teams across the organization.
 

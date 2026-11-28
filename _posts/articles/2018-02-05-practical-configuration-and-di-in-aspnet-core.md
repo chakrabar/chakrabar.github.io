@@ -7,9 +7,8 @@ tags: [tech, csharp, dotnetcore, aspnetcore, configuration, di, aspnetcore20]
 categories: articles
 share: true
 comments: true
-modified: 2018-02-05T22:11:53+05:30
+last_modified_at: 2018-02-05T22:11:53+05:30
 ---
-
 This article is an extension to the [.NET Core Series](/articles/dotnet-core-2.0/). Go have a look at the articles of this series, and run through the previous topics if not done already!
 
 In this article, we'll look at some real life code to see how configuration and DI are used in `.NET Core 2.0` code.

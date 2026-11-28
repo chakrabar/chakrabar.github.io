@@ -9,7 +9,6 @@ comments: true
 share: true
 published: false
 ---
-
 #### Declarative programming
 
 * Asynchronous requests
@@ -57,8 +56,8 @@ For any custom or business specific work, you need to write an `Activity`. Apart
 1. Override `Execute` method to do the real work
 2. Coposite activities are meant to manage the executon of child activities
 
-**Activities are serializable**. So, programs are still just data. In `WF`, Activities are represented as `XAML` which is a `XML` based hierarchical representational language that can represent user interface and actions (can be compared to `HTML` and `JavaScript`). But it can also be expressed in many other hierarchical strutures like `JSON` or Database tables or Excel worksheets.
-{: .notice--info}
+> **Activities are serializable**. So, programs are still just data. In `WF`, Activities are represented as `XAML` which is a `XML` based hierarchical representational language that can represent user interface and actions (can be compared to `HTML` and `JavaScript`). But it can also be expressed in many other hierarchical strutures like `JSON` or Database tables or Excel worksheets.
+{: .prompt-info }
 
 This `C#` _"Imperative"_ code is equivalent to the following
 
@@ -84,8 +83,8 @@ _"Declarative"_ `XAML` code (side note: notice each activity has got a unique ID
 </Activity>
 ```
 
-Because of this `declararive` and `serializable` nature or WFs, they can be _**passivated**_ when idle. That means, the runtime can serialize and persist it (by default in SQL Server), and later rebuild (_resumption_) the workflow and invoke it when needed. In the process, the system can store the program and state (data) on disk for later use! This makes it a very efficient and scalable **reactive** programming model. They can also be passed around threads and processes.
-{: .notice--success}
+> Because of this `declararive` and `serializable` nature or WFs, they can be _**passivated**_ when idle. That means, the runtime can serialize and persist it (by default in SQL Server), and later rebuild (_resumption_) the workflow and invoke it when needed. In the process, the system can store the program and state (data) on disk for later use! This makes it a very efficient and scalable **reactive** programming model. They can also be passed around threads and processes.
+{: .prompt-tip }
 
 ###### Included framework activities
 

@@ -6,13 +6,12 @@ date: 2018-05-28
 tags: [async, await, asynchronous, threading, synchronization, tasks, concurrency]
 categories: articles
 image:
-  feature: posts/threads/antalya.jpg
-  credit: Author - Antalya marina, Turkey
+  path: /images/posts/threads/antalya.jpg
+  alt: "Image credit: Author - Antalya marina, Turkey"
 comments: true
 share: true
 published: true
 ---
-
 In this post, we'll see how does `async-await` work in .NET platform. The keyword pair [Async-Await](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/concepts/async/) was introduced in `C# 5` as a way of writing cleaner (synchronous-like) code for asynchronous operations. With use of `async-await`, a method can be written which looks very similar in structure to standard synchronous code, but can work asynchronously without keeping the calling thread busy.
 
 Here, we'll look at a typical `async` method, and see how they work practically, without going too deep in the implementation details.
@@ -98,17 +97,17 @@ So, we talked about _"captured context"_ multiple times. What does it mean actua
 
 In simple words, it means that the CLR remembers the execution context before suspending the work at `await`, and tries to re-apply it on the continuation. So, for example, if the _main thread_ was the UI thread in a `WPF` application, the continuation runs on the same UI thread. For `ASP.NET`, it might not be the same thread, but it'll get back the same `HttpContext`. On the other hand, say for a `Console` application, there is no such context. Then the continuation runs on any thread taken from the `ThreadPool`.
 
-**Note: Things to remember**<br />
-[1] It's the return type that makes it awaitable. Because the method returns `Task` or `Task<T>`, the method can be await-ed from another method. Not because it has `async` in signature, or it uses `await` inside it's body.<br />
-[2] Async all the way - if a method towards the end of a calling hierarchy is `async`, it's better to make the whole hierarchy `async`, up till the entry point method. This helps in keeping the whole process un-blocked, also the whole code follows same standard. For some discussion, see [this](https://msdn.microsoft.com/en-us/magazine/jj991977.aspx) and [this](https://stackoverflow.com/questions/29808915/why-use-async-await-all-the-way-down).<br />
-[3] Do not make all methods async - do NOT make all your existing code `async`, just becaue you can. As discussed above, that might degrade performance in some scenarios. Can also lead to deadlocks if done incorrectly.
-{: .notice--warning}
+> **Note: Things to remember**<br />
+> [1] It's the return type that makes it awaitable. Because the method returns `Task` or `Task<T>`, the method can be await-ed from another method. Not because it has `async` in signature, or it uses `await` inside it's body.<br />
+> [2] Async all the way - if a method towards the end of a calling hierarchy is `async`, it's better to make the whole hierarchy `async`, up till the entry point method. This helps in keeping the whole process un-blocked, also the whole code follows same standard. For some discussion, see [this](https://msdn.microsoft.com/en-us/magazine/jj991977.aspx) and [this](https://stackoverflow.com/questions/29808915/why-use-async-await-all-the-way-down).<br />
+> [3] Do not make all methods async - do NOT make all your existing code `async`, just becaue you can. As discussed above, that might degrade performance in some scenarios. Can also lead to deadlocks if done incorrectly.
+{: .prompt-warning }
 
-**Note:** The standard classes provided by the framework for I/O works, all supports `async` operations. These are well designed, and should be used in place of the synchronous counterparts whenever they make sense. For example, `File.WriteAllBytesAsync()` or `HttpClient().GetStreamAsync()`.
-{: .notice--info}
+> **Note:** The standard classes provided by the framework for I/O works, all supports `async` operations. These are well designed, and should be used in place of the synchronous counterparts whenever they make sense. For example, `File.WriteAllBytesAsync()` or `HttpClient().GetStreamAsync()`.
+{: .prompt-info }
 
-**Note:** To easily share data throughout an asynchronous workflow, you can declare your variables as **[`AsyncLoacal`](https://docs.microsoft.com/en-us/dotnet/api/system.threading.asynclocal-1?redirectedfrom=MSDN&view=netframework-4.7.2)**. These data will be shared across the async flow irrespective of the threads. Also, take a look at [`ThreadLocal`](https://docs.microsoft.com/en-us/dotnet/api/system.threading.threadlocal-1?redirectedfrom=MSDN&view=netframework-4.7.2), which can be used to attach some data with the current thread.
-{: .notice--info}
+> **Note:** To easily share data throughout an asynchronous workflow, you can declare your variables as **[`AsyncLoacal`](https://docs.microsoft.com/en-us/dotnet/api/system.threading.asynclocal-1?redirectedfrom=MSDN&view=netframework-4.7.2)**. These data will be shared across the async flow irrespective of the threads. Also, take a look at [`ThreadLocal`](https://docs.microsoft.com/en-us/dotnet/api/system.threading.threadlocal-1?redirectedfrom=MSDN&view=netframework-4.7.2), which can be used to attach some data with the current thread.
+{: .prompt-info }
 
 This concludes our discussion on _"how does async-await work"_. In the **[Part II](/articles/async-await-2/)** of this post, we'll look at some general usage scenarios and see how to turn a synchronous method to asynchronous step-by-step.
 

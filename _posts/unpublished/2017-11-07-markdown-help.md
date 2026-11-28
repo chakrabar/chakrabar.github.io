@@ -4,11 +4,10 @@ title: "Markdown help"
 excerpt: "Some quick Markdown examples"
 date: 2017-11-07
 categories: notes
-modified: 2017-11-07T22:11:53+05:30
+last_modified_at: 2017-11-07T22:11:53+05:30
 hidden: true
 published: false
 ---
-
 ## Welcome to GitHub Pages
 
 You can use the [editor on GitHub](https://github.com/chakrabar/chakrabar.github.io/edit/master/README.md) to maintain and preview the content for your website in Markdown files.
@@ -101,17 +100,17 @@ public class CoolClass
 **Watch out!** This paragraph of text has been [emphasized](#) with the `{: .notice--primary}` class.
 {: .notice--primary}
 
-**Watch out!** This paragraph of text has been [emphasized](#) with the `{: .notice--info}` class.
-{: .notice--info}
+> **Watch out!** This paragraph of text has been [emphasized](#) with the `{: .notice--info}` class.
+{: .prompt-info }
 
-**Watch out!** This paragraph of text has been [emphasized](#) with the `{: .notice--warning}` class.
-{: .notice--warning}
+> **Watch out!** This paragraph of text has been [emphasized](#) with the `{: .notice--warning}` class.
+{: .prompt-warning }
 
-**Watch out!** This paragraph of text has been [emphasized](#) with the `{: .notice--success}` class.
-{: .notice--success}
+> **Watch out!** This paragraph of text has been [emphasized](#) with the `{: .notice--success}` class.
+{: .prompt-tip }
 
-**Watch out!** This paragraph of text has been [emphasized](#) with the `{: .notice--danger}` class.
-{: .notice--danger}
+> **Watch out!** This paragraph of text has been [emphasized](#) with the `{: .notice--danger}` class.
+{: .prompt-danger }
 
 For more details see [GitHub Flavored Markdown](https://guides.github.com/features/mastering-markdown/).
 

@@ -6,14 +6,13 @@ date: 2018-06-04
 tags: [async, await, asynchronous, threading, synchronization, tasks, concurrency]
 categories: articles
 image:
-  feature: posts/threads/goreme.jpg
-  credit: Author - Göreme, Turkey
+  path: /images/posts/threads/goreme.jpg
+  alt: "Image credit: Author - Göreme, Turkey"
 comments: true
 share: true
 published: true
-modified: 2018-06-08T02:45:00+05:30
+last_modified_at: 2018-06-08T02:45:00+05:30
 ---
-
 This post is a continuation of **[How does Async-Await work - Part I](/articles/async-await/)**. Now that we understand the basics of how Async-Await works in .NET, we'll look at some general development scenarios and see how we can convert a simple synchronous method to asynchronous step-by-step.
 
 #### Async-await in `ASP.NET`
@@ -75,8 +74,8 @@ public static async Task<string> GetPersonDetails2()
 }
 ```
 
-**Note:** Understand that using a `Task.WhenAll()` does not block the thread. It simply returns a `Task` that can be awaited, and will complete when all the tasks are complete. On the other hand, `Task.WaitAll()` will block the current thread until all the tasks are complete. This may lead to undesirable performances, and can also lead to deadlocks in some scenarios. More details later.
-{: .notice--warning}
+> **Note:** Understand that using a `Task.WhenAll()` does not block the thread. It simply returns a `Task` that can be awaited, and will complete when all the tasks are complete. On the other hand, `Task.WaitAll()` will block the current thread until all the tasks are complete. This may lead to undesirable performances, and can also lead to deadlocks in some scenarios. More details later.
+{: .prompt-warning }
 
 #### Exception handling
 
@@ -206,8 +205,8 @@ static void Main(string[] args)
 }
 ```
 
-**Threads:** In the above process, more than one threads get involved. The _main thread_ calls the initial method, and starts all the `async` methods, runs the synchronous methods, and comes back to `Main` method. Whenever we have a separate `Task` being run, or have an `await`, they work on separate threads. Now these _separate threads_ may be same or other than the _main thread_, based on the type of application (e.g. `Console` or `WPF` or `ASP.NET` etc.) and the `ThreadPool`, these could be one or more additional threads (see [previous](/articles/async-await/) post). Since the `Task` runs on a separate thread, we can say _at least_ two threads get involved in the whole process.
-{: .notice--info}
+> **Threads:** In the above process, more than one threads get involved. The _main thread_ calls the initial method, and starts all the `async` methods, runs the synchronous methods, and comes back to `Main` method. Whenever we have a separate `Task` being run, or have an `await`, they work on separate threads. Now these _separate threads_ may be same or other than the _main thread_, based on the type of application (e.g. `Console` or `WPF` or `ASP.NET` etc.) and the `ThreadPool`, these could be one or more additional threads (see [previous](/articles/async-await/) post). Since the `Task` runs on a separate thread, we can say _at least_ two threads get involved in the whole process.
+{: .prompt-info }
 
 ###### Almost `async` without `async-await`
 
@@ -248,8 +247,8 @@ var lengthTask = messageTask.ContinueWith((stringTask) =>
 }, targetScheduler);
 ```
 
-**Note:** Using a blocking call like `task.Result` or `task.Wait()` on an `await`-able task may sometimes lead to deadlock in applications like `WPF`. The reason is [1] there is just one main UI thread that does all the UI update work, and [2] by default `async` methods try to run the continuation on the main thread. So, if the main thread is blocked (waiting for the method to complete) and the method is waiting for it to continue, it may lead to `deadlock`!
-{: .notice--danger}
+> **Note:** Using a blocking call like `task.Result` or `task.Wait()` on an `await`-able task may sometimes lead to deadlock in applications like `WPF`. The reason is [1] there is just one main UI thread that does all the UI update work, and [2] by default `async` methods try to run the continuation on the main thread. So, if the main thread is blocked (waiting for the method to complete) and the method is waiting for it to continue, it may lead to `deadlock`!
+{: .prompt-danger }
 
 #### All posts in the series - Tasks, Threads, Asynchronous
 

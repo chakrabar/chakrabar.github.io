@@ -9,7 +9,6 @@ comments: true
 share: true
 published: false
 ---
-
 ## JavaScript
 
 Functions in JavaScript form closures. Specifically, when a function creates an inner function.

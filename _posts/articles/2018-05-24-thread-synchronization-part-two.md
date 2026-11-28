@@ -6,14 +6,12 @@ date: 2018-05-24
 tags: [thread, synchronization, multithreading, readerwriterlock, semaphore, non-exclusive-locks]
 categories: articles
 image:
-  feature: posts/threads/pxhere.jpg
-  credit: pxhere
-  creditlink: https://pxhere.com/en/photo/1032879
+  path: /images/posts/threads/pxhere.jpg
+  alt: "Image credit: pxhere"
 comments: true
 share: true
 published: true
 ---
-
 In this post, we'll look at some of the non-exclusive locks that allow more than one threads to access a _critical section_ of code at a time, based on some algorithms. This is a continuation of **[Multithreading - lock, Monitor & Mutex &#124; Thread synchronization Part I](/articles/thread-synchronization-part-one/)**.
 
 #### ReaderWriteLock
@@ -24,8 +22,8 @@ The [ReaderWriterLock](https://docs.microsoft.com/en-us/dotnet/api/system.thread
 
 While read is happening, new read threads queue up rather than joining the current batch of read threads. This prevents the write threads from waiting indefinitely.
 
-`ReaderWriterLock` works much more efficiently than `lock` or `Monitor` when _many more_ reads are happening on a resource compared to writes (e.g. a configuration file), and writes are slow.
-{: .notice--success}
+> `ReaderWriterLock` works much more efficiently than `lock` or `Monitor` when _many more_ reads are happening on a resource compared to writes (e.g. a configuration file), and writes are slow.
+{: .prompt-tip }
 
 Sample code showing a `ReaderWriterLock` used only for a reader lock. We'll see a more complete example in the `ReaderWriterLockSlim` section later.
 
@@ -53,8 +51,8 @@ static void ReadSharedResource(int timeOutMilliSec)
 }
 ```
 
-**Important:** For all new developments, it's recommended to use `ReaderWriterLockSlim` instead of `ReaderWriterLock`. It has same features and as it has [1] simpler rules for recursion control [2] simplified up/down-grade of locks [3] avoids many potential deadlocks [4] performs better.
-{: .notice--warning}
+> **Important:** For all new developments, it's recommended to use `ReaderWriterLockSlim` instead of `ReaderWriterLock`. It has same features and as it has [1] simpler rules for recursion control [2] simplified up/down-grade of locks [3] avoids many potential deadlocks [4] performs better.
+{: .prompt-warning }
 
 #### ReaderWriterLockSlim
 
@@ -151,8 +149,8 @@ private static void ReleaseSemaphore()
 }
 ```
 
-In simple cases, if you want to allow concurrent access of 5 threads, use `SemaphoreSlim(5, 5)`.
-{: .notice--success}
+> In simple cases, if you want to allow concurrent access of 5 threads, use `SemaphoreSlim(5, 5)`.
+{: .prompt-tip }
 
 Let's look at a standard sample code using semaphore that allows simultaneous access to a _critical section_ of code for 5 threads.
 
@@ -172,8 +170,8 @@ internal static void AccessSharedResource()
 }
 ```
 
-**Important:** It does not matter which thread calls the `Wait()` and which one does `Release()`, they just change the shared semaphore CurrentCount value. It's the responsibility of the program to make sure overall sanity is maintained through the `Wait()` and `Release()` calls from all threads. In general cases, write the code that uses the shared resource pool within a wait-release pair, which must be the only way to access the resource by any thread.
-{: .notice--danger}
+> **Important:** It does not matter which thread calls the `Wait()` and which one does `Release()`, they just change the shared semaphore CurrentCount value. It's the responsibility of the program to make sure overall sanity is maintained through the `Wait()` and `Release()` calls from all threads. In general cases, write the code that uses the shared resource pool within a wait-release pair, which must be the only way to access the resource by any thread.
+{: .prompt-danger }
 
 In the next article, we'll look at **[multithreading with signals](/articles/thread-synchronization-part-three/)**.
 

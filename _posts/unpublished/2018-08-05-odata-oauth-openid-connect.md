@@ -9,7 +9,6 @@ comments: true
 share: true
 published: false
 ---
-
 # OData, OAuth, OpenID Connect
 
 1. https://www.linkedin.com/learning/programming-foundations-web-services
@@ -98,8 +97,8 @@ For example, following is a sample data as JSON, from https://services.odata.org
 }
 ```
 
-**Note:** One thing to understand is, if the benefits of OData like standard format, pre-defined query param, discoverable metadata are not required, then the downside of OData is, the ATOM format adds lot of additional info to the request, making it much heavier than the REST counterpart. So, in cases like that, probably REST would serve the purpose better.
-{: .notice--info}
+> **Note:** One thing to understand is, if the benefits of OData like standard format, pre-defined query param, discoverable metadata are not required, then the downside of OData is, the ATOM format adds lot of additional info to the request, making it much heavier than the REST counterpart. So, in cases like that, probably REST would serve the purpose better.
+{: .prompt-info }
 
 ## OAuth
 

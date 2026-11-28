@@ -6,14 +6,12 @@ date: 2018-03-08
 tags: [tech, sonar, sonarqube, codequality, staticanalysis, codemetrics, nunit, opencover]
 categories: articles
 image:
-  feature: posts/sonarqube/sq-blog-2.jpg
-  credit: sonarqube.org
-  creditlink: https://docs.sonarqube.org/display/SONAR/Architecture+and+Integration
+  path: /images/posts/sonarqube/sq-blog-2.jpg
+  alt: "Image credit: sonarqube.org"
 comments: true
 share: true
-modified: 2018-04-12T18:30:00+05:30
+last_modified_at: 2018-04-12T18:30:00+05:30
 ---
-
 This post is a continuation of **[Code quality management - common problems & how to solve them](/articles/code-quality-management/)**, read that first for a general discussion of software code quality management and how SonarQube helps in the process.
 
 #### SonarQube infrastructure
@@ -41,8 +39,8 @@ We'll setup the infrastructure on a `Windows` system. They can be setup on `Linu
 
 ![Image](/images/posts/sonarqube/sonar-started.png)
 
-**Note:** For SonarQube 7 you need to have **Java 8 runtime** installed on the system. Otherwise you'll get an error like _" Unable to execute Java command.  The system cannot find the file specified"_. If not already installed, download and install [JRE 8](http://www.oracle.com/technetwork/java/javase/downloads/jre8-downloads-2133155.html).
-{: .notice--danger}
+> **Note:** For SonarQube 7 you need to have **Java 8 runtime** installed on the system. Otherwise you'll get an error like _" Unable to execute Java command.  The system cannot find the file specified"_. If not already installed, download and install [JRE 8](http://www.oracle.com/technetwork/java/javase/downloads/jre8-downloads-2133155.html).
+{: .prompt-danger }
 
 ###### [2] Setup the C# plugin SonarC\#
 
@@ -69,8 +67,8 @@ For **production installation**, see the [system requirement](https://docs.sonar
 
 Once all the above setup is completed successfully, we are ready to actually analyse our code and store details in SonarQube server.
 
-**Note:** We should create separate SonarQube project for each of our codebase, and everytime the analysis reports should be sent to same project for historical analysis. So, while running following commands, the project key (which uniquely identifies a SonarQube project) and project display name (optional, used for display on SonarQube UI) should ke kept constant throughout the lifetime of the codebase.
-{: .notice--info}
+> **Note:** We should create separate SonarQube project for each of our codebase, and everytime the analysis reports should be sent to same project for historical analysis. So, while running following commands, the project key (which uniquely identifies a SonarQube project) and project display name (optional, used for display on SonarQube UI) should ke kept constant throughout the lifetime of the codebase.
+{: .prompt-info }
 
 Now we'll run analysis against our code, and upload results to our SonarQube project. For that go to the desired project (code) directory and **run the following 3 commands in sequence**. Ideally, the 3 commands should be saved in a `.bat` file in project folder, and run from there.
 
@@ -85,11 +83,11 @@ msbuild SolutionName.sln /t:rebuild
 SonarQube.Scanner.MSBuild.exe end
 ```
 
-**Tip:** For the `end` analysis command, it'll try to fetch `blame` data from the source control (Git & SVN are pre-configured). If your source control needs a **VPN or proxy**, set them up before running the `end` command.
-{: .notice--success}
+> **Tip:** For the `end` analysis command, it'll try to fetch `blame` data from the source control (Git & SVN are pre-configured). If your source control needs a **VPN or proxy**, set them up before running the `end` command.
+{: .prompt-tip }
 
-**Tip:** To run `msbuild` command from any location, add the path of `MSBuild.exe` to the system environment variables. For example, the MSBuild version 15 that comes with Visual Studio 2017, can be found at _"C:\Program Files (x86)\Microsoft Visual Studio\2017\\{Edition}\MSBuild\15.0\Bin"_.
-{: .notice--success}
+> **Tip:** To run `msbuild` command from any location, add the path of `MSBuild.exe` to the system environment variables. For example, the MSBuild version 15 that comes with Visual Studio 2017, can be found at _"C:\Program Files (x86)\Microsoft Visual Studio\2017\\{Edition}\MSBuild\15.0\Bin"_.
+{: .prompt-tip }
 
 The process can take quite a while (the `end` command) for the first-time use. While it took around 2 minutes to process a codebase of ~20k lines, for another codebase of ~125k lines (that includes ~55k lines C# source code, and rest in JavaScript code & libraries, XML files etc.), it took almost 30min to process completely. But that time also inludes scanning SVN for blame data over VPN network. In the process, it'll create a new folder `.sonarqube` inside current folder, to write all details. And after the scanner has completed the work, the server may need some more time to process and show updated results.
 
@@ -155,11 +153,11 @@ REM # keep window open
 pause
 ```
 
-**Tip:** You can use [OpenCover filters](https://github.com/opencover/opencover/blob/master/main/OpenCover.Documentation/Usage.pdf) to selectively include or exclude specific assemblies and classes from coverage analysis.
-{: .notice--success}
+> **Tip:** You can use [OpenCover filters](https://github.com/opencover/opencover/blob/master/main/OpenCover.Documentation/Usage.pdf) to selectively include or exclude specific assemblies and classes from coverage analysis.
+{: .prompt-tip }
 
-**Tip:** To exclude some modules/classes from code coverage/source code analysis in SonarQube, you can narrow down analysis scope with [Ignore Patterns](https://docs.sonarqube.org/display/SONAR/Narrowing+the+Focus#NarrowingtheFocus-IgnoreCodeCoverage).
-{: .notice--success}
+> **Tip:** To exclude some modules/classes from code coverage/source code analysis in SonarQube, you can narrow down analysis scope with [Ignore Patterns](https://docs.sonarqube.org/display/SONAR/Narrowing+the+Focus#NarrowingtheFocus-IgnoreCodeCoverage).
+{: .prompt-tip }
 
 #### SonarLint code analysis for Visual Studio
 
@@ -176,8 +174,8 @@ Once installed, it'll show code analysis details as you code
 
 You can click on the rule-id link to go to the rule details/help page. Actually this squiggly lines for error/warning or the bulb-tips are already part of the Visual Studio infrastructure, SonarLint basically integrates it's rule-set with the VS in-built rules.
 
-**Note:** As of March 2018, [SonarLint DOES NOT support .NET Core project](https://jira.sonarsource.com/browse/MMF-484). This feature is currently under test and hopefully, it will be available soon. On the other hand, [SonarQube Scanner for MSBuild 2.3](https://www.sonarsource.com/resources/product-news/news.html#2017-04-13-sonarqube-scanner-for-msbuild-2-3-released) DOES support .NET Core projects.
-{: .notice--warning}
+> **Note:** As of March 2018, [SonarLint DOES NOT support .NET Core project](https://jira.sonarsource.com/browse/MMF-484). This feature is currently under test and hopefully, it will be available soon. On the other hand, [SonarQube Scanner for MSBuild 2.3](https://www.sonarsource.com/resources/product-news/news.html#2017-04-13-sonarqube-scanner-for-msbuild-2-3-released) DOES support .NET Core projects.
+{: .prompt-warning }
 
 ###### Bonus read
 

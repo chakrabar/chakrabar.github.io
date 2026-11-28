@@ -6,14 +6,12 @@ date: 2018-05-18
 tags: [thread, synchronization, lock, monitor, multithreading]
 categories: articles
 image:
-  feature: posts/threads/ogqcorp.jpg
-  credit: ogqcorp.com
-  creditlink: http://bgh.ogqcorp.com/share/h/SmP2O
+  path: /images/posts/threads/ogqcorp.jpg
+  alt: "Image credit: ogqcorp.com"
 comments: true
 share: true
 published: true
 ---
-
 Modern computer systems make use of `threads` to do multiple things simultaneously, speed up work and keep the system responsive. All processes running on a computer use one or more threads to carry out the work it is doing, like computations, interacting with input-output systems, monitor background works etc. 
 
 Using multiple threads has bunch of benefits, but also comes with overheads and complexities. Part of the complexity comes from that fact that the `OS` has to manage many threads by _time slicing_ and _context switching_. That means, to keep all the threads working, it allocates slices of CPU-time to each thread in turn, according to its scheduling algorithms. In most common terms, this is called `multi-threading`. All these add up to the CPU efforts and time.
@@ -138,8 +136,8 @@ finally
 }
 ```
 
-**Note:** The most widely used way to protect a piece of code (or the resource it accesses) from being used by multiple threads simultaneously, is to use a `lock()`. It's almost always advised to use `lock()` over other synchronization constructs, as it is easier to use and chances of writing error-prone multi-threaded code is much less than the others. Use the other synchronization constructs for specific needs, for example, when you want to allow a specific number (more than one) of threads to access the _critical section_.
-{: .notice--success}
+> **Note:** The most widely used way to protect a piece of code (or the resource it accesses) from being used by multiple threads simultaneously, is to use a `lock()`. It's almost always advised to use `lock()` over other synchronization constructs, as it is easier to use and chances of writing error-prone multi-threaded code is much less than the others. Use the other synchronization constructs for specific needs, for example, when you want to allow a specific number (more than one) of threads to access the _critical section_.
+{: .prompt-tip }
 
 The [Monitor](https://msdn.microsoft.com/en-us/library/system.threading.monitor.aspx#Lock) class is a .NET specific class used for exclusive locks. It cannot be instantiated, and has only static methods & can be called from any context. The `Monitor` based locks are uniquely identified with an `object`. So, one specific lock needs to use a specific object, and if two separate locks are needed, two separate objects need to be used. The `Monitor` can associate itself with object(s) on demand (i.e. on `Monitor.Enter(obj)` or `Monitor.TryEnter(obj)` or `lock(obj)`). `Monitor.Enter()` acquires an exclusive lock based on the lock-object, and `Monitor.Exit()` releases the lock. For each `lock-object`, it keeps track of
 
