@@ -1,6 +1,6 @@
-# AC's Notes
+# Abstract & Concrete
 
-Personal blog of Arghya C — technical & non-technical notes. Live at **[arghya.xyz](https://arghya.xyz)**.
+Personal blog of Arghya C — notes on software, design & everything in between. Live at **[arghya.xyz](https://arghya.xyz)**. (Formerly "AC's Notes" — some brand images still carry the old name.)
 
 Built with [Jekyll](https://jekyllrb.com) + the [Chirpy theme](https://github.com/cotes2020/jekyll-theme-chirpy) (gem-based, v7.6), hosted on GitHub Pages and deployed via GitHub Actions.
 
