@@ -74,6 +74,7 @@ NOTE: Totally optional, but you can customize and create your own oh-my-posh the
 
 ### acomposh.arghya.json
 
+{% raw %}
 ```js
 {
     "$schema": "https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/schema.json",
@@ -183,6 +184,7 @@ NOTE: Totally optional, but you can customize and create your own oh-my-posh the
     "version": 2
 }
 ```
+{% endraw %}
 
 ## Settings hints to help configure your own terminal (2020 edition)
 
