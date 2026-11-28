@@ -62,8 +62,16 @@ bundle exec jekyll serve                              # → http://127.0.0.1:400
 
 ## 6. Publish
 
+`master` is protected (changes must come via PR — even your own). Easiest flow:
+
 ```bash
-git add -A && git commit -m "new post: my post title" && git push
+git checkout -b post/my-post-title
+git add -A && git commit -m "new post: my post title"
+git push -u origin post/my-post-title
+# then open the compare link git prints, or:
+gh pr create --fill --base master
 ```
 
-Live in ~2 minutes. Watch progress in the repo's **Actions** tab if curious — no other steps needed.
+Merge the PR on GitHub (no approvals needed, one click). Live in ~2 minutes after merge — watch the **Actions** tab if curious.
+
+> No `gh` CLI? After `git push`, GitHub shows a "Compare & pull request" button on the repo page. Or edit directly on github.com in the browser — it auto-creates the branch+PR for you.
