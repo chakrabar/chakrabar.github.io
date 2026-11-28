@@ -62,10 +62,21 @@ bundle exec jekyll serve                              # → http://127.0.0.1:400
 
 ## 6. Publish
 
+**You (repo owner):** direct push to `master` is fine.
+
 ```bash
 git add -A && git commit -m "new post: my post title" && git push
 ```
 
 Live in ~2 minutes. Watch the **Actions** tab if curious.
 
-> You're on the ruleset bypass list, so direct pushes to `master` work. For bigger/experimental changes, still prefer a branch + PR.
+**Anyone else:** `master` requires a PR — push a branch and open one:
+
+```bash
+git checkout -b post/my-post-title
+git add -A && git commit -m "new post: my post title"
+git push -u origin post/my-post-title
+gh pr create --fill --base master
+```
+
+Merge on GitHub (no approvals needed). Same ~2 minute deploy after merge.
