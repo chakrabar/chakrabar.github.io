@@ -79,6 +79,17 @@ figure {
   }
 }
 
+/* small round author thumbnail next to "Written by" on posts */
+.post-author-avatar {
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  object-fit: cover;
+  vertical-align: middle;
+  margin-right: 0.25rem;
+  margin-top: 0;
+}
+
 /*
  * Categories tab tweaks:
  * - hide the decorative chevron on leaf categories (it does nothing)
