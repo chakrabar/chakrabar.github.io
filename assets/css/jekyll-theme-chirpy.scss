@@ -52,6 +52,21 @@ figure {
       width: 100%;
     }
   }
+
+  /* captions span the full width under the grid */
+  figcaption {
+    flex: 0 1 100%;
+    max-width: 100%;
+  }
+
+  /*
+   * Chirpy's image lightbox moves <img> out of the old <a> wrappers
+   * into its own popup anchor, leaving empty <a>s behind.
+   * Hide those so they don't take up grid slots.
+   */
+  > a:not(.popup):not(:has(img)) {
+    display: none;
+  }
 }
 
 @media (max-width: 576px) {
