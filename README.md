@@ -81,7 +81,7 @@ Everything the theme doesn't do out of the box:
 - **Mobile top bar** — shows the site title instead of the layout name ("Post") on article pages (`_includes/topbar.html`)
 - **Feed** — 10 entries instead of the theme default 5 (`assets/feed.xml`)
 - **Legacy redirects** — `/articles/`, `/blog/`, `/search/` (old theme pages) redirect to the new category pages via plain HTML refresh pages
-- **Brand assets** — favicon set (transparent monogram, generated from `assets/img/logo2026/`), sidebar avatar (`assets/img/avatar.jpg`), social preview (`assets/img/social-preview.png`); Apple/PWA icons kept on solid background since iOS/Android render transparency as black
+- **Brand assets** — favicon set (transparent monogram, generated from `assets/img/logo2026/`), sidebar avatar (`assets/img/avatar.jpg`), social preview (`assets/img/social-preview.jpg`, kept under WhatsApp’s 600KB `og:image` limit); Apple/PWA icons kept on solid background since iOS/Android render transparency as black
 - **Config** — permalinks frozen to `/:categories/:title/`, Disqus, timezone, kramdown GFM, webmaster verifications
 
 ## Theme customizations (re-sync if upgrading Chirpy)
